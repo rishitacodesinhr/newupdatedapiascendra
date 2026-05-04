@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Ascendra – Capgemini L&D Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#0070AD;--blue-d:#005A8E;--blue-l:#E8F4FB;--blue-ll:#F0F7FC;
+  --teal:#00A3A1;--teal-d:#007F7D;--teal-l:#E0F5F5;
+  --purple:#7B5AA6;--amber:#D97706;--red:#DC2626;--green:#059669;
+  --bg:#F4F8FB;--white:#fff;--text:#1A2B3C;--muted:#6B7A8D;--border:#D8E6F0;
+  --fh:'Fraunces',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;
+  --sh:0 2px 8px rgba(0,112,173,.07);--sh2:0 4px 20px rgba(0,112,173,.12);
+}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);height:100vh;overflow:hidden}
+button{font-family:var(--fb);cursor:pointer;border:none;background:none}
+input,textarea,select{font-family:var(--fb)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* LANDING */
+#landing{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--bg);overflow-y:auto}
+.ln-nav{padding:14px 48px;display:flex;align-items:center;justify-content:space-between;background:var(--white);border-bottom:1px solid var(--border)}
+.ln-hero{flex:1;display:flex;align-items:center;justify-content:center;padding:60px 24px;position:relative;overflow:hidden}
+.lg1{position:absolute;top:-60px;right:-60px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(0,163,161,.08),transparent 70%);pointer-events:none}
+.lg2{position:absolute;bottom:-60px;left:-60px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(0,112,173,.07),transparent 70%);pointer-events:none}
+.ln-card{background:var(--white);border-radius:20px;padding:48px;box-shadow:var(--sh2);max-width:440px;width:100%;position:relative;animation:fadeUp .5s ease}
+.ln-brand{text-align:center;margin-bottom:6px}
+.ln-tag{text-align:center;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:28px}
+.ln-title{font-family:var(--fh);font-size:26px;font-weight:700;color:var(--text);text-align:center;margin-bottom:6px}
+.ln-sub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:28px;line-height:1.6}
+.ln-field{margin-bottom:16px}
+.ln-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:.05em}
+.ln-input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;color:var(--text);background:var(--bg);transition:border-color .2s;outline:none}
+.ln-input:focus{border-color:var(--blue)}
+.ln-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border-radius:12px;font-size:15px;font-weight:700;transition:all .2s;margin-top:8px}
+.ln-btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,112,173,.3)}
+.ln-err{background:#FEE2E2;color:#991B1B;border-radius:8px;padding:10px 14px;font-size:13px;margin-top:12px;display:none}
+.ln-err.show{display:block}
+.ln-hint{text-align:center;font-size:11px;color:var(--muted);margin-top:14px}
+
+/* APP SHELL */
+#app{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.app-header{background:var(--white);border-bottom:1px solid var(--border);flex-shrink:0}
+.app-topbar{padding:9px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.app-brand-name{font-size:17px;font-weight:800;color:var(--blue);font-family:var(--fh)}
+.app-brand-sub{font-size:9px;color:var(--muted);font-weight:600}
+.top-tabs{display:flex;padding:0 20px}
+.top-tab{padding:9px 16px;font-size:13px;font-weight:600;color:var(--muted);border:none;border-bottom:2.5px solid transparent;background:none;cursor:pointer;font-family:var(--fb);white-space:nowrap;transition:color .15s}
+.top-tab:hover{color:var(--blue)}
+.top-tab.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}
+.tb-badge{margin-left:auto;display:flex;align-items:center;gap:7px;padding:4px 11px;background:var(--teal-l);border-radius:99px;border:1px solid rgba(0,163,161,.25)}
+.tb-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+.tb-lbl{font-size:11px;color:var(--teal-d);font-weight:700}
+.app-body{flex:1;display:flex;overflow:hidden}
+
+/* CHAT HISTORY SIDEBAR */
+#chat-hist{width:210px;background:var(--white);border-right:1px solid var(--border);display:none;flex-direction:column;flex-shrink:0}
+#chat-hist.show{display:flex}
+.ch-hdr{padding:11px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ch-hdr-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.ch-new{padding:4px 9px;background:var(--blue-l);color:var(--blue);border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;border:none;font-family:var(--fb)}
+.ch-new:hover{background:var(--blue);color:#fff}
+.ch-list{flex:1;overflow-y:auto;padding:6px}
+.ch-item{width:100%;text-align:left;padding:8px 10px;border-radius:8px;margin-bottom:3px;cursor:pointer;border:1px solid transparent;background:none;font-family:var(--fb);display:block}
+.ch-item:hover{background:var(--bg)}
+.ch-item.on{background:var(--blue-ll);border-color:rgba(0,112,173,.2)}
+.ch-item-title{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.ch-item-time{font-size:10px;color:var(--muted)}
+.ch-empty{padding:20px 12px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+.ch-foot{padding:10px 13px;border-top:1px solid var(--border);flex-shrink:0}
+.sb-back{width:100%;padding:7px;background:var(--bg);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--muted);cursor:pointer;font-family:var(--fb)}
+.sb-back:hover{border-color:var(--blue);color:var(--blue)}
+
+/* MAIN */
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.content{flex:1;overflow:hidden;position:relative}
+.pane{position:absolute;inset:0;display:none;overflow-y:auto;padding:20px 24px}
+.pane.on{display:block}
+#chat-pane{position:absolute;inset:0;display:none;flex-direction:column}
+#chat-pane.on{display:flex}
+
+/* REUSABLE */
+.card{background:var(--white);border-radius:12px;border:1px solid var(--border);box-shadow:var(--sh)}
+.card-p{padding:16px}
+.sec-title{font-family:var(--fh);font-size:17px;font-weight:700;color:var(--text);margin-bottom:3px}
+.sec-sub{font-size:12px;color:var(--muted);margin-bottom:14px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi-card{background:var(--white);border-radius:11px;border:1px solid var(--border);padding:13px 15px;box-shadow:var(--sh)}
+.kpi-label{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.kpi-val{font-size:20px;font-weight:800;font-family:var(--fh);line-height:1;margin-bottom:3px}
+.kpi-delta{font-size:10px;font-weight:600;color:var(--muted)}
+.kpi-delta.up{color:var(--green)}.kpi-delta.dn{color:var(--red)}
+.badge{padding:2px 7px;border-radius:99px;font-size:10px;font-weight:700}
+.badge-c{background:#FEE2E2;color:#991B1B}
+.badge-i{background:#FEF3C7;color:#92400E}
+.badge-e{background:#EDE9FE;color:#5B21B6}
+.badge-g{background:#D1FAE5;color:#065F46}
+.badge-b{background:var(--blue-l);color:var(--blue)}
+.badge-muted{background:var(--bg);color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600}
+.pill-g{background:#D1FAE5;color:#065F46}
+.pill-a{background:#FEF3C7;color:#92400E}
+.pill-r{background:#FEE2E2;color:#991B1B}
+.prog-bar{height:5px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:4px}
+.prog-fill{height:100%;border-radius:99px;transition:width .8s ease}
+.seg-bar{display:flex;gap:3px;flex-shrink:0}
+.seg{width:16px;height:5px;border-radius:3px;background:var(--border)}
+.seg.f{background:linear-gradient(90deg,var(--teal),var(--blue))}
+.btn-p{padding:7px 16px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border-radius:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:all .2s;font-family:var(--fb)}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,112,173,.3)}
+.btn-s{padding:6px 13px;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;font-family:var(--fb);transition:all .2s}
+.btn-s:hover{border-color:var(--blue);color:var(--blue)}
+.av{border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex-shrink:0;font-size:10px}
+
+/* CHAT */
+.c-msgs{flex:1;overflow-y:auto;padding:18px 24px;display:flex;flex-direction:column;gap:12px}
+.empty-chat{text-align:center;padding-top:40px;animation:fadeIn .4s;max-width:480px;margin:0 auto}
+.e-h{font-size:21px;font-weight:700;font-family:var(--fh);margin-bottom:7px}
+.e-s{font-size:13px;color:var(--muted);margin-bottom:24px}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qa{padding:12px 14px;background:var(--white);border:1.5px solid var(--border);border-radius:12px;text-align:left;cursor:pointer;transition:all .2s;width:100%}
+.qa:hover{border-color:var(--teal);background:var(--teal-l)}
+.qa-ic{font-size:17px;margin-bottom:4px}
+.qa-t{font-size:12px;color:var(--text);font-weight:600;line-height:1.35}
+.mrow{display:flex;gap:8px;align-items:flex-start;animation:slideIn .25s ease}
+.mrow.u{justify-content:flex-end}
+.m-aav{width:28px;height:28px;border-radius:8px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;background:var(--white);border:1px solid var(--border);font-size:11px;font-weight:800;color:var(--blue)}
+.m-uav{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--purple));display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0;margin-top:2px}
+.bbl{max-width:72%;padding:11px 15px;line-height:1.7;font-size:13px;word-break:break-word}
+.bbl.ai{background:var(--white);color:var(--text);border-radius:4px 14px 14px 14px;border:1px solid var(--border);border-left:3px solid var(--teal);box-shadow:var(--sh)}
+.bbl.usr{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;border-radius:14px 14px 4px 14px}
+.bbl.ai p{margin-bottom:8px;line-height:1.7}.bbl.ai p:last-child{margin-bottom:0}
+.bbl.ai .ai-h{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em;margin:10px 0 5px}
+.bbl.ai .ai-li{display:flex;gap:8px;margin-bottom:6px;align-items:flex-start}
+.bbl.ai .ai-num{width:18px;height:18px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.bbl.ai .ai-dot{width:5px;height:5px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:7px}
+.bbl.ai .ai-txt{font-size:13px;line-height:1.7}
+.bbl.ai a{color:var(--blue);font-weight:500}
+.tdots{display:flex;gap:4px;align-items:center;padding:3px 0}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:bounce 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+.c-inp{padding:10px 20px 14px;border-top:1px solid var(--border);background:var(--white);flex-shrink:0}
+.inp-w{display:flex;gap:8px;align-items:flex-end;background:var(--bg);border:2px solid var(--border);border-radius:12px;padding:8px 12px;transition:border-color .2s}
+.inp-w:focus-within{border-color:var(--blue)}
+#ci{flex:1;background:transparent;border:none;outline:none;resize:none;color:var(--text);font-size:13px;line-height:1.6;max-height:110px;overflow-y:auto}
+#ci::placeholder{color:var(--muted)}
+#snd{width:32px;height:32px;border-radius:8px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;cursor:pointer;transition:all .2s;flex-shrink:0;border:none}
+#snd.on{background:linear-gradient(135deg,var(--blue),var(--teal))}
+.inp-hint{text-align:center;font-size:10px;color:var(--muted);margin-top:6px}
+
+/* DASHBOARD */
+.impact-banner{background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:12px;padding:14px 18px;color:#fff;display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.skill-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)}
+.skill-row:last-child{border-bottom:none}
+.sk-n{font-size:12px;font-weight:600;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sk-meta{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sk-lvl{font-size:11px;font-weight:700;color:var(--teal)}
+.wk-bars{display:flex;align-items:flex-end;gap:8px;height:60px}
+.wk-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.wk-pr{width:100%;display:flex;gap:2px;align-items:flex-end}
+.wk-lbl{font-size:9px;color:var(--muted)}
+.leg{display:flex;gap:14px;margin-top:8px;align-items:center}
+.leg-d{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.leg-t{font-size:11px;color:var(--muted)}
+.cert-premium-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.cert-premium-card{background:var(--white);border-radius:11px;border:1.5px solid var(--border);padding:13px;text-align:center}
+.cert-premium-card.eligible{border-color:var(--teal)}
+.ready-ring-wrap{background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:12px;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+
+/* LEARNING */
+.mod-card{background:var(--white);border-radius:10px;border:1px solid var(--border);padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;transition:border-color .2s}
+.mod-card:hover{border-color:var(--teal)}
+.mod-ic{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.mod-info{flex:1;min-width:0}
+.mod-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px}
+.mod-meta{font-size:10px;color:var(--muted);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.mod-acts{display:flex;gap:6px;flex-shrink:0;align-items:center}
+.mod-done{font-size:11px;color:var(--green);font-weight:600}
+.diff{padding:2px 6px;border-radius:99px;font-size:9px;font-weight:600}
+.diff-e{background:#D1FAE5;color:#065F46}
+.diff-m{background:#FEF3C7;color:#92400E}
+.diff-h{background:#FEE2E2;color:#991B1B}
+.streak-card{background:linear-gradient(135deg,#FF6B35,#FF9F1C);border-radius:12px;padding:14px;color:#fff;display:flex;align-items:center;gap:12px}
+.debt-card{background:linear-gradient(135deg,var(--amber),#F59E0B);border-radius:12px;padding:14px;color:#fff;display:flex;align-items:center;gap:12px}
+
+/* CERTS */
+.cert-card{background:var(--white);border-radius:10px;border:1px solid var(--border);padding:14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;transition:all .2s}
+.cert-card:hover{border-color:var(--blue);box-shadow:var(--sh)}
+.cert-ic{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.cert-info{flex:1;min-width:0}
+.cert-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.cert-sub{font-size:11px;color:var(--muted);margin-bottom:5px}
+.cert-acts{display:flex;gap:6px;flex-shrink:0;align-items:center}
+
+/* MANAGER */
+.search-bar{display:flex;gap:8px;margin-bottom:14px}
+.search-inp{flex:1;padding:9px 13px;border:1.5px solid var(--border);border-radius:9px;font-size:13px;color:var(--text);background:var(--white);outline:none;transition:border-color .2s}
+.search-inp:focus{border-color:var(--blue)}
+.emp-profile{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:16px;margin-bottom:14px;display:none}
+.ep-header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ep-av{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--teal));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{text-align:center;padding:6px 7px;color:var(--muted);font-weight:600;font-size:10px;background:var(--bg)}
+th.lft{text-align:left}
+tr:hover td{background:var(--blue-ll)}
+td{padding:7px 5px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--border)}
+td.lft{text-align:left}
+.td-av{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,var(--blue),var(--teal));display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff}
+.lvc{width:26px;height:26px;border-radius:6px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.rank-row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg);border-radius:9px;margin-bottom:6px}
+.rank-n{font-size:13px;font-weight:800;color:var(--muted);width:22px;flex-shrink:0;font-family:var(--fh)}
+.insight-card{background:var(--white);border-radius:10px;border:1px solid var(--border);padding:12px 14px;display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.ins-ic{font-size:18px;flex-shrink:0;margin-top:2px}
+.ins-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px}
+.ins-sub{font-size:11px;color:var(--muted);line-height:1.5}
+.talent-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.talent-card{background:var(--white);border-radius:11px;border:1px solid var(--border);padding:14px}
+.talent-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.talent-row{display:flex;align-items:center;gap:8px;padding:6px 9px;background:var(--bg);border-radius:7px;margin-bottom:5px}
+.talent-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* ACHIEVEMENTS */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ach-card{background:var(--white);border-radius:12px;border:1px solid var(--border);padding:18px;text-align:center;transition:all .2s}
+.ach-card.unlocked{border-color:var(--teal);box-shadow:0 0 0 2px rgba(0,163,161,.12)}
+.ach-card.locked{opacity:.5;filter:grayscale(1)}
+.ach-ic{font-size:32px;margin-bottom:8px}
+.ach-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px}
+.ach-desc{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* CALENDAR */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.cal-day{background:var(--white);border:1px solid var(--border);border-radius:9px;padding:9px 8px;min-height:78px}
+.cal-day.today{border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,112,173,.12)}
+.cal-day-label{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.cal-day-num{font-size:16px;font-weight:800;color:var(--text);font-family:var(--fh);line-height:1;margin-bottom:4px}
+.cal-slot{font-size:9px;padding:2px 5px;border-radius:4px;margin-bottom:2px;font-weight:600;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cal-slot.plan{background:var(--blue-l);color:var(--blue)}
+.cal-slot.done{background:#D1FAE5;color:#065F46}
+.cal-slot.miss{background:#FEE2E2;color:#991B1B}
+.teams-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:#5558AF;color:#fff;border-radius:8px;font-size:11px;font-weight:700;border:none;cursor:pointer;font-family:var(--fb);transition:all .2s}
+.teams-btn:hover{background:#4144a0;transform:translateY(-1px)}
+
+/* ── KPI TOOLTIPS ── */
+.kpi-wrap{position:relative;display:inline-flex;align-items:center;gap:4px}
+.kpi-info{font-size:11px;color:var(--muted);cursor:default;line-height:1;flex-shrink:0}
+.kpi-tip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--text);color:#fff;font-size:11px;padding:6px 10px;border-radius:7px;white-space:nowrap;z-index:99;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
+.kpi-tip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--text)}
+.kpi-info:hover+.kpi-tip,.kpi-wrap:hover .kpi-tip{display:block}
+
+/* ── LINKEDIN SHARE BTN ── */
+.li-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;background:#0A66C2;color:#fff;border-radius:7px;font-size:11px;font-weight:700;border:none;cursor:pointer;font-family:var(--fb);transition:opacity .2s;text-decoration:none}
+.li-btn:hover{opacity:.88}
+
+/* ── MARKDOWN BODY STYLES (inside AI bubbles) ── */
+.md-body p{margin-bottom:7px;line-height:1.7}
+.md-body p:last-child{margin-bottom:0}
+.md-body strong,.md-body b{font-weight:700;color:var(--text)}
+.md-body em,.md-body i{font-style:italic}
+.md-body u{text-decoration:underline}
+.md-body h1,.md-body h2,.md-body h3,.md-body h4{font-family:var(--fh);font-weight:700;color:var(--blue);margin:10px 0 5px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.md-body ul,.md-body ol{padding-left:18px;margin-bottom:8px}
+.md-body ul{list-style:disc}
+.md-body ol{list-style:decimal}
+.md-body li{margin-bottom:4px;line-height:1.6;font-size:13px}
+.md-body a{color:var(--blue);text-decoration:underline;font-weight:500;word-break:break-all}
+.md-body a:hover{color:var(--teal)}
+.md-body code{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-size:12px;font-family:monospace}
+.md-body pre{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;overflow-x:auto;margin-bottom:8px}
+.md-body pre code{background:none;border:none;padding:0}
+.md-body blockquote{border-left:3px solid var(--teal);padding-left:10px;color:var(--muted);margin-bottom:8px;font-style:italic}
+.md-body table{width:100%;border-collapse:collapse;margin-bottom:8px;font-size:12px}
+.md-body th{background:var(--bg);padding:6px 8px;text-align:left;font-weight:700;border:1px solid var(--border)}
+.md-body td{padding:5px 8px;border:1px solid var(--border)}
+.md-body hr{border:none;border-top:1px solid var(--border);margin:10px 0}
+</style>
+<!-- ADD THIS: marked.js for markdown rendering -->
+<script src="https://cdn.jsdelivr.net/npm/marked@9/marked.min.js"></script>
+<!-- ADD THIS: DOMPurify for sanitization -->
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing">
+  <nav class="ln-nav">
+    <div>
+      <div style="font-size:19px;font-weight:800;color:var(--blue);font-family:var(--fh)">Ascendra</div>
+      <div style="font-size:9px;color:var(--muted);font-weight:600">by <strong style="color:var(--blue)">Capgemini</strong></div>
+    </div>
+    <span style="font-size:11px;color:var(--muted);font-weight:600">People Analytics · L&D Intelligence Platform</span>
+  </nav>
+  <div class="ln-hero">
+    <div class="lg1"></div><div class="lg2"></div>
+    <div class="ln-card">
+      <div class="ln-brand">
+        <div style="font-size:30px;font-weight:800;color:var(--blue);font-family:var(--fh)">Ascendra</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">by <strong style="color:var(--blue)">Capgemini</strong></div>
+      </div>
+      <div class="ln-tag">L&D Intelligence Platform</div>
+      <div class="ln-title">Welcome Back</div>
+      <div class="ln-sub">Sign in with your Employee ID to access your personalised learning dashboard.</div>
+      <div class="ln-field">
+        <label class="ln-label">Employee ID</label>
+        <input class="ln-input" id="ln-id" type="text" placeholder="e.g. PNR-1001" autocomplete="off"/>
+      </div>
+      <div class="ln-field">
+        <label class="ln-label">Full Name</label>
+        <input class="ln-input" id="ln-name" type="text" placeholder="e.g. Rishita Banerjee" autocomplete="off"/>
+      </div>
+      <button class="ln-btn" onclick="doLogin()">Start Session &#8594;</button>
+      <div class="ln-err" id="ln-err"></div>
+      <div class="ln-hint">Use your Employee ID (e.g. PNR-1001) and exact full name (e.g. Rishita Banerjee)</div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+  <div class="app-header">
+    <div class="app-topbar">
+      <div style="display:flex;flex-direction:column;line-height:1.2;margin-right:8px">
+        <span class="app-brand-name">Ascendra</span>
+        <span class="app-brand-sub">Capgemini L&D</span>
+      </div>
+      <div class="tb-badge"><div class="tb-dot"></div><span class="tb-lbl">Agent Active</span></div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:8px;padding:4px 10px;background:var(--bg);border-radius:10px;border:1px solid var(--border)">
+        <div class="av" style="width:28px;height:28px" id="tb-av">RB</div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--text)" id="tb-name">-</div>
+          <div style="font-size:10px;color:var(--muted)" id="tb-role">-</div>
+        </div>
+        <button class="btn-s" style="font-size:11px;padding:4px 10px;margin-left:4px" onclick="doLogout()">Sign out</button>
+      </div>
+    </div>
+    <div class="top-tabs">
+      <button class="top-tab on" id="ttab-chat" onclick="goTab('chat')">&#128172; AI Coach</button>
+      <button class="top-tab" id="ttab-dash" onclick="goTab('dash')">&#128202; Dashboard</button>
+      <button class="top-tab" id="ttab-learn" onclick="goTab('learn')">&#128218; Learning</button>
+      <button class="top-tab" id="ttab-cal" onclick="goTab('cal')">&#128197; Calendar</button>
+      <button class="top-tab" id="ttab-cert" onclick="goTab('cert')">&#127942; Certifications</button>
+      <button class="top-tab" id="ttab-mgr" onclick="goTab('mgr')">&#128084; Manager</button>
+      <button class="top-tab" id="ttab-ach" onclick="goTab('ach')">&#127894; Achievements</button>
+    </div>
+  </div>
+  <div class="app-body">
+    <!-- Chat history sidebar -->
+    <div id="chat-hist" class="show">
+      <div class="ch-hdr">
+        <span class="ch-hdr-title">History</span>
+        <button class="ch-new" onclick="newChat()">+ New</button>
+      </div>
+      <div class="ch-list" id="ch-list">
+        <div class="ch-empty">No conversations yet.<br/>Ask something to begin.</div>
+      </div>
+      <div class="ch-foot">
+        <button class="sb-back" onclick="doLogout()">&#8592; Sign Out</button>
+      </div>
+    </div>
+    <!-- Main content -->
+    <div id="main">
+      <div class="content">
+
+        <!-- CHAT -->
+        <div id="chat-pane" class="on">
+          <div class="c-msgs" id="msgs">
+            <div class="empty-chat" id="empty-chat">
+              <div style="font-size:26px;font-weight:800;color:var(--blue);font-family:var(--fh);margin-bottom:7px">Ascendra</div>
+              <div class="e-h">What can I help with today?</div>
+              <div class="e-s">Your personal L&D coach — powered by real Capgemini skill data.</div>
+              <div class="qa-grid">
+                <button class="qa" onclick="sendChat('Analyse my skill gaps and give me a prioritised action plan')"><div class="qa-ic">&#128269;</div><div class="qa-t">Analyse skill gaps</div></button>
+                <button class="qa" onclick="sendChat('What is my role readiness score and how can I improve it?')"><div class="qa-ic">&#128202;</div><div class="qa-t">Check readiness score</div></button>
+                <button class="qa" onclick="sendChat('Create a structured weekly learning plan with Udemy and Microsoft Learn courses')"><div class="qa-ic">&#128197;</div><div class="qa-t">Build my learning plan</div></button>
+                <button class="qa" onclick="sendChat('What career paths am I close to qualifying for?')"><div class="qa-ic">&#128506;</div><div class="qa-t">Career suggestions</div></button>
+              </div>
+            </div>
+          </div>
+          <div class="c-inp">
+            <div class="inp-w">
+              <textarea id="ci" rows="1" placeholder="Ask your L&D agent anything&#8230;" oninput="resz();updSnd()" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea>
+              <button id="snd" onclick="sendChat()">&#8593;</button>
+            </div>
+            <div class="inp-hint">Ascendra · Capgemini L&D Intelligence Platform · Connected to Make.com</div>
+          </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dash-pane" class="pane">
+          <div class="sec-title" id="d-title">My Dashboard</div>
+          <div class="sec-sub" id="d-sub">Your learning progress at a glance</div>
+          <div class="impact-banner" id="d-impact"></div>
+          <div class="kpi-strip" id="d-kpi"></div>
+          <div class="ct" style="font-size:13px;font-weight:700;margin-bottom:10px">Premium Certifications</div>
+          <div class="cert-premium-grid" id="d-certs"></div>
+          <div style="display:grid;grid-template-columns:180px 1fr;gap:12px;margin-bottom:14px">
+            <div class="ready-ring-wrap" id="d-ring"></div>
+            <div class="card card-p"><div style="font-size:13px;font-weight:700;margin-bottom:10px">Skill Matrix</div><div id="d-skills"></div></div>
+          </div>
+          <div class="card card-p">
+            <div style="font-size:13px;font-weight:700;margin-bottom:10px">Weekly Learning Hours</div>
+            <div class="wk-bars" id="d-chart"></div>
+            <div class="leg">
+              <div style="display:flex;align-items:center;gap:4px"><div class="leg-d" style="background:rgba(0,112,173,.2)"></div><span class="leg-t">Planned</span></div>
+              <div style="display:flex;align-items:center;gap:4px"><div class="leg-d" style="background:var(--teal)"></div><span class="leg-t">Completed</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEARNING -->
+        <div id="learn-pane" class="pane">
+          <div class="sec-title">Learning &amp; Progress</div>
+          <div class="sec-sub">Personalised modules — Udemy priority for Capgemini employees</div>
+          <div class="grid-2">
+            <div class="streak-card"><div style="font-size:28px">&#128293;</div><div><div style="font-size:17px;font-weight:800;font-family:var(--fh)" id="l-streak">0 days</div><div style="font-size:11px;opacity:.85">Learning streak</div></div></div>
+            <div class="debt-card"><div style="font-size:28px">&#9203;</div><div><div style="font-size:17px;font-weight:800;font-family:var(--fh)" id="l-debt">0h</div><div style="font-size:11px;opacity:.85">Learning debt</div></div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div style="font-size:13px;font-weight:700">Learning Modules</div>
+            <div style="font-size:12px;color:var(--muted)" id="l-prog-lbl">0% complete</div>
+          </div>
+          <div class="prog-bar" style="height:7px;margin-bottom:16px"><div class="prog-fill" id="l-prog-bar" style="width:0%;background:linear-gradient(90deg,var(--teal),var(--blue))"></div></div>
+          <div id="l-mods"></div>
+        </div>
+
+        <!-- CALENDAR -->
+        <div id="cal-pane" class="pane">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+            <div class="sec-title">Learning Calendar</div>
+            <button class="teams-btn" onclick="openCalendar()">&#128995; Add to Teams Calendar</button>
+          </div>
+          <div class="sec-sub">Weekly learning schedule — planned vs completed</div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="grid-2">
+            <div class="card card-p"><div style="font-size:13px;font-weight:700;margin-bottom:10px">&#128202; Week Summary</div><div id="cal-summary"></div></div>
+            <div class="card card-p"><div style="font-size:13px;font-weight:700;margin-bottom:10px">&#129302; AI Suggested Slots</div><div id="cal-suggestions"></div></div>
+          </div>
+        </div>
+
+        <!-- CERTS -->
+        <div id="cert-pane" class="pane">
+          <div class="sec-title">Certifications</div>
+          <div class="sec-sub">Certification readiness based on current skill levels — PowerBI, SQL, Data Analysis, Generative AI, Tableau and more</div>
+          <div id="c-list"></div>
+        </div>
+
+        <!-- MANAGER -->
+        <div id="mgr-pane" class="pane">
+          <div class="sec-title">Manager Dashboard</div>
+          <div class="sec-sub">Team analytics, skill intelligence and succession planning</div>
+          <div class="kpi-strip" id="mgr-kpi-band"></div>
+          <div class="talent-grid" id="mgr-talent-grid"></div>
+          <div class="search-bar">
+            <input class="search-inp" id="mgr-search" type="search" placeholder="Search by Employee ID (e.g. PNR-1005) or name&#8230;" oninput="mgrSearch()"/>
+            <button class="btn-p" onclick="mgrSearch()">Search</button>
+          </div>
+          <div class="emp-profile" id="emp-profile"></div>
+          <div class="kpi-strip" id="mgr-stats"></div>
+          <div class="grid-2" style="margin-bottom:14px">
+            <div class="card card-p"><div style="font-size:13px;font-weight:700;margin-bottom:10px">Top Performers</div><div id="mgr-rank"></div></div>
+            <div class="card card-p"><div style="font-size:13px;font-weight:700;margin-bottom:10px">AI Insights</div><div id="mgr-ins"></div></div>
+          </div>
+          <div class="card card-p" style="overflow-x:auto"><div style="font-size:13px;font-weight:700;margin-bottom:10px">Team Skill Heatmap</div><table id="mgr-hmap"></table></div>
+        </div>
+
+        <!-- ACHIEVEMENTS -->
+        <div id="ach-pane" class="pane">
+          <div class="sec-title">Achievements</div>
+          <div class="sec-sub">Badges unlocked based on your learning activity</div>
+          <div class="ach-grid" id="ach-grid"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WH = "https://hook.us2.make.com/0mu4vayilgmmgu7g0yr6fn9ga8eiss7t";
+// Google Sheet published as CSV (File > Share > Publish to web > CSV)
+const SHEET_ID = "14BcYPTn9QVq3nTppAgaZlLUooRVkgdzdxdhic4t5xWw";
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/export?format=csv&sheet=Skills_Inventory";
+var SHEET_DATA_LOADED = false; // flag so we only fetch once
+const DATASET = [{"id":"PNR-1001","name":"Rishita Banerjee","role":"HR Analyst","upcoming":"People Analyst","necessity":3,"skills":[{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"SQL","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"}]},{"id":"PNR-1002","name":"Arjun Mehta","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1003","name":"Priya Sharma","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"Data Analysis","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"Generative AI","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1004","name":"Dev Patel","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1005","name":"Sara Khan","role":"HR Analyst","upcoming":"People Analyst","necessity":3,"skills":[{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1006","name":"Lena Wong","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Tableau","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"}]},{"id":"PNR-1007","name":"Rahul Gupta","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":5,"skills":[{"name":"Data Analysis","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"High"},{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1008","name":"Anita Rao","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Data Analysis","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"High"}]},{"id":"PNR-1009","name":"Vikram Singh","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1010","name":"Neha Joshi","role":"HR Analyst","upcoming":"People Analyst","necessity":3,"skills":[{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"Tableau","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1011","name":"Amit Kumar","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"}]},{"id":"PNR-1012","name":"Divya Nair","role":"People Analytics Lead","upcoming":"HR Analytics Manager","necessity":4,"skills":[{"name":"Generative AI","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Project Management","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1013","name":"Suresh Pillai","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"SQL","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"High"}]},{"id":"PNR-1014","name":"Meera Iyer","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"SQL","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1015","name":"Karan Shah","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Generative AI","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1016","name":"Ravi Verma","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":5,"skills":[{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Project Management","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1017","name":"Pooja Tiwari","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Generative AI","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1018","name":"Sanjay Das","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"High"}]},{"id":"PNR-1019","name":"Kavya Reddy","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"SQL","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Low"},{"name":"Tableau","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1020","name":"Nikhil Jain","role":"People Analytics Lead","upcoming":"HR Analytics Manager","necessity":5,"skills":[{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1021","name":"Sneha Menon","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"SQL","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1022","name":"Arun Nambiar","role":"HR Analyst","upcoming":"People Analyst","necessity":3,"skills":[{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1023","name":"Tanya Kapoor","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"},{"name":"Generative AI","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1024","name":"Rohan Malhotra","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Tableau","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"}]},{"id":"PNR-1025","name":"Ishaan Bose","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":5,"skills":[{"name":"Project Management","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Generative AI","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1026","name":"Nandini Roy","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"SQL","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"High"},{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1027","name":"Gaurav Saxena","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Generative AI","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1028","name":"Shruti Agarwal","role":"People Analytics Lead","upcoming":"HR Analytics Manager","necessity":4,"skills":[{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"High"},{"name":"Generative AI","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1029","name":"Manish Tripathi","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1030","name":"Deepa Nair","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1031","name":"Ajay Pillai","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"SQL","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"}]},{"id":"PNR-1032","name":"Rekha Sharma","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"Generative AI","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"SQL","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"}]},{"id":"PNR-1033","name":"Vijay Kumar","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"}]},{"id":"PNR-1034","name":"Sunita Rao","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"},{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1035","name":"Praveen Menon","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":5,"skills":[{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Generative AI","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1036","name":"Geeta Singh","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"SQL","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Low"}]},{"id":"PNR-1037","name":"Mohan Iyer","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"High"},{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1038","name":"Lakshmi Das","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1039","name":"Harish Gupta","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":5,"skills":[{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"High"}]},{"id":"PNR-1040","name":"Usha Verma","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Tableau","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1041","name":"Ramesh Joshi","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1042","name":"Padma Nair","role":"People Analytics Lead","upcoming":"HR Analytics Manager","necessity":4,"skills":[{"name":"Generative AI","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1043","name":"Sunil Mehta","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"SQL","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"}]},{"id":"PNR-1044","name":"Ananya Patel","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"SQL","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"}]},{"id":"PNR-1045","name":"Dinesh Khan","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"},{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"Tableau","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1046","name":"Radha Iyer","role":"People Analytics Lead","upcoming":"HR Analytics Manager","necessity":5,"skills":[{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1047","name":"Ganesh Rao","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"},{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"}]},{"id":"PNR-1048","name":"Kamala Singh","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"}]},{"id":"PNR-1049","name":"Sridhar Menon","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"High"},{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Generative AI","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1050","name":"Vimala Gupta","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"}]},{"id":"PNR-1051","name":"Balu Sharma","role":"People Analytics Lead","upcoming":"HR Analytics Manager","necessity":5,"skills":[{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1052","name":"Chitra Nair","role":"HR Analyst","upcoming":"People Analyst","necessity":3,"skills":[{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1053","name":"Naresh Pillai","role":"HR Analyst","upcoming":"People Analyst","necessity":3,"skills":[{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"}]},{"id":"PNR-1054","name":"Shantha Das","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"Generative AI","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1055","name":"Manoj Reddy","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"}]},{"id":"PNR-1056","name":"Girija Jain","role":"People Analytics Lead","upcoming":"HR Analytics Manager","necessity":4,"skills":[{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Project Management","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1057","name":"Shankar Bose","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Generative AI","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"},{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"}]},{"id":"PNR-1058","name":"Malathi Roy","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"SQL","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"}]},{"id":"PNR-1059","name":"Krishnan Saxena","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":5,"skills":[{"name":"Project Management","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1060","name":"Sarada Agarwal","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"}]},{"id":"PNR-1061","name":"Subramaniam Tripathi","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1062","name":"Meenakshi Nair","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"},{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1063","name":"Raman Pillai","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"},{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1064","name":"Bhavani Sharma","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"SQL","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"}]},{"id":"PNR-1065","name":"Venkat Kumar","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"Data Analysis","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"}]},{"id":"PNR-1066","name":"Saroja Rao","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"SQL","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"Tableau","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1067","name":"Muthukumar Menon","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"}]},{"id":"PNR-1068","name":"Alamelu Iyer","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":5,"skills":[{"name":"SQL","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"High"},{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1069","name":"Sundaram Das","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"},{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1070","name":"Chithra Gupta","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"},{"name":"Generative AI","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"}]},{"id":"PNR-1071","name":"Rajagopalan Verma","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"}]},{"id":"PNR-1072","name":"Vasantha Joshi","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1073","name":"Natarajan Nair","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Generative AI","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"},{"name":"Tableau","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1074","name":"Thenmozhi Pillai","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"Data Analysis","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"High"},{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1075","name":"Sethuraman Mehta","role":"People Analytics Lead","upcoming":"HR Analytics Manager","necessity":5,"skills":[{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1076","name":"Geetha Patel","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"},{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Low"}]},{"id":"PNR-1077","name":"Raghunathan Khan","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"SQL","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"}]},{"id":"PNR-1078","name":"Malliga Iyer","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"High"},{"name":"Generative AI","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1079","name":"Selvam Rao","role":"HR Analyst","upcoming":"People Analyst","necessity":3,"skills":[{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"}]},{"id":"PNR-1080","name":"Kamatchi Singh","role":"HR Analyst","upcoming":"People Analyst","necessity":3,"skills":[{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"}]},{"id":"PNR-1081","name":"Palani Menon","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"}]},{"id":"PNR-1082","name":"Valli Gupta","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1083","name":"Murugan Sharma","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"},{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Low"},{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1084","name":"Kamakshi Nair","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"Generative AI","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1085","name":"Arumugam Pillai","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"PowerBI","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Low"}]},{"id":"PNR-1086","name":"Parvathi Das","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Tableau","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"},{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1087","name":"Senthil Reddy","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":5,"skills":[{"name":"Generative AI","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"SQL","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"High"},{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1088","name":"Kumari Jain","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Generative AI","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"}]},{"id":"PNR-1089","name":"Loganathan Bose","role":"HR Analyst","upcoming":"People Analyst","necessity":3,"skills":[{"name":"PowerBI","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Generative AI","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"}]},{"id":"PNR-1090","name":"Mythili Roy","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"SQL","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Low"}]},{"id":"PNR-1091","name":"Sivasubramanian Saxena","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"SQL","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"},{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1092","name":"Jayanthi Agarwal","role":"HR Executive","upcoming":"HR Analyst","necessity":3,"skills":[{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Low"},{"name":"Project Management","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Low"}]},{"id":"PNR-1093","name":"Dhandapani Tripathi","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"Consulting","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1094","name":"Meyyappan Nair","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"SQL","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"},{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1095","name":"Thilagavathi Pillai","role":"HR Analyst","upcoming":"People Analyst","necessity":4,"skills":[{"name":"Consulting","type":"Technical","level":1,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":2,"learning_reqd":1,"readiness_score":0.333,"criticality":"Medium"},{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1096","name":"Subramanian Sharma","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"Project Management","type":"Technical","level":3,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"SQL","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]},{"id":"PNR-1097","name":"Narayanan Kumar","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"SQL","type":"Technical","level":1,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":4,"learning_reqd":1,"readiness_score":0.2,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"},{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1098","name":"Soundararajan Rao","role":"Senior People Analyst","upcoming":"People Analytics Lead","necessity":4,"skills":[{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"SQL","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"High"}]},{"id":"PNR-1099","name":"Periyasamy Menon","role":"People Analyst","upcoming":"Senior People Analyst","necessity":4,"skills":[{"name":"PowerBI","type":"Technical","level":3,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":2,"learning_reqd":1,"readiness_score":0.6,"criticality":"Medium"},{"name":"Data Analysis","type":"Technical","level":5,"priority":5,"client_exp":5,"industry":5,"reqd":5,"gap":0,"learning_reqd":0,"readiness_score":1.0,"criticality":"Medium"}]},{"id":"PNR-1100","name":"Anbalagan Iyer","role":"People Analytics Lead","upcoming":"HR Analytics Manager","necessity":4,"skills":[{"name":"Project Management","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Tableau","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"},{"name":"Consulting","type":"Technical","level":5,"priority":3,"client_exp":3,"industry":3,"reqd":3,"gap":-2,"learning_reqd":0,"readiness_score":1.0,"criticality":"High"}]}];
+
+// Populate MGMT_DATA from static DATASET (Google Sheets will override on load)
+MGMT_DATA = (typeof DATASET !== 'undefined') ? DATASET.slice() : [];
+
+// ── PARSE CSV FROM GOOGLE SHEETS ──────────────────────────────────────────────
+function parseCSV(text) {
+  var lines = text.split(/\r?\n/).filter(function(l){ return l.trim(); });
+  if (lines.length < 2) return [];
+  // Parse header
+  var headers = splitCSVRow(lines[0]);
+  var rows = [];
+  for (var i = 1; i < lines.length; i++) {
+    var vals = splitCSVRow(lines[i]);
+    if (!vals[0]) continue;
+    var obj = {};
+    headers.forEach(function(h, idx){ obj[h.trim()] = (vals[idx] || '').trim(); });
+    rows.push(obj);
+  }
+  return rows;
+}
+function splitCSVRow(row) {
+  var result = [], cur = '', inQ = false;
+  for (var i = 0; i < row.length; i++) {
+    var ch = row[i];
+    if (ch === '"') { inQ = !inQ; }
+    else if (ch === ',' && !inQ) { result.push(cur); cur = ''; }
+    else { cur += ch; }
+  }
+  result.push(cur);
+  return result;
+}
+
+// ── BUILD DATASET FROM CSV ROWS ──────────────────────────────────────────────
+function buildDatasetFromCSV(rows) {
+  var empMap = {};
+  rows.forEach(function(row) {
+    var id = row['EmployeeID'] || row['Employee ID'] || '';
+    if (!id) return;
+    if (!empMap[id]) {
+      empMap[id] = {
+        id: id,
+        name: row['Name'] || row['Employee Name'] || row['EmployeeName'] || id,
+        role: row['Current Role'] || row['CurrentRole'] || 'Employee',
+        upcoming: row['Upcoming Role'] || row['UpcomingRole'] || 'Next Role',
+        necessity: parseInt(row['Necessity for Upcoming Role'] || row['Necessity'] || 3, 10),
+        skills: []
+      };
+    }
+    // Add skill row
+    var skillName = row['SkillName'] || row['Skill Name'] || row['Skill'] || '';
+    if (!skillName) return;
+    // Avoid duplicate skill rows for same employee+skill
+    var existing = empMap[id].skills.find(function(s){ return s.name === skillName; });
+    if (existing) return;
+    empMap[id].skills.push({
+      name: skillName,
+      type: row['SkillType'] || 'Technical',
+      level: parseInt(row['ProficiencyLevel'] || row['Proficiency Level'] || 0, 10),
+      priority: parseInt(row['Priority Level'] || row['PriorityLevel'] || 3, 10),
+      client_exp: parseInt(row['Client Expectation'] || row['ClientExpectation'] || 3, 10),
+      industry: parseInt(row['Industry Relevance'] || row['IndustryRelevance'] || 3, 10),
+      reqd: parseInt(row['Reqd Proficiency'] || row['ReqdProficiency'] || row['Required Proficiency'] || 3, 10),
+      gap: parseInt(row['Skill Gap'] || row['SkillGap'] || 0, 10),
+      learning_reqd: parseInt(row['Learning Reqd'] || row['LearningReqd'] || 0, 10),
+      readiness_score: parseFloat(row['Skill Readiness Score'] || row['SkillReadinessScore'] || 0),
+      criticality: row['Role Criticality Level'] || row['RoleCriticalityLevel'] || 'Medium'
+    });
+  });
+  return Object.values(empMap).filter(function(e){ return e.skills.length > 0; });
+}
+
+// ── LOAD LIVE DATA FROM GOOGLE SHEETS ────────────────────────────────────────
+async function loadFromGoogleSheets() {
+  if (SHEET_DATA_LOADED) return;
+  try {
+    var res = await fetch(SHEET_CSV_URL, {method: 'GET'});
+    if (!res.ok) throw new Error('Sheet fetch failed: ' + res.status);
+    var text = await res.text();
+    if (!text || text.length < 100) throw new Error('Empty sheet response');
+    var rows = parseCSV(text);
+    if (!rows.length) throw new Error('No rows parsed');
+    var liveData = buildDatasetFromCSV(rows);
+    if (liveData.length > 0) {
+      MGMT_DATA = liveData;
+      SHEET_DATA_LOADED = true;
+      console.log('[Ascendra] Google Sheets loaded: ' + liveData.length + ' employees');
+      // If user is logged in, refresh their data and all renders
+      if (CUR) {
+        var liveEmp = liveData.find(function(e){ return e.id === CUR.id; });
+        if (liveEmp) {
+          CUR.skills = liveEmp.skills;
+          CUR.role = liveEmp.role || CUR.role;
+          CUR.upcoming = liveEmp.upcoming || CUR.upcoming;
+          document.getElementById('tb-role').textContent = CUR.role;
+          renderDash(); renderLearn(); renderCerts(); renderAch();
+        }
+        renderMgr(); // refresh manager with full live team data
+      }
+    }
+  } catch(e) {
+    console.warn('[Ascendra] Google Sheets direct read failed (may need "Publish to web"):', e.message);
+    // Try Make.com webhook as second channel
+    loadManagerDataViaWebhook();
+  }
+}
+
+// ── TRY MAKE.COM FOR MANAGER DATA ────────────────────────────────────────────
+async function loadManagerDataViaWebhook() {
+  try {
+    var res = await fetch(WH, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({action: 'get_manager_data', user_id: CUR ? CUR.id : 'system'})
+    });
+    if (!res.ok) return;
+    var raw = await res.text();
+    if (!raw || !raw.trim()) return;
+    var data = JSON.parse(raw);
+    var employees = Array.isArray(data) ? data : (data && data.employees ? data.employees : null);
+    if (employees && employees.length) {
+      MGMT_DATA = employees;
+      if (CUR) renderMgr();
+      console.log('[Ascendra] Manager data loaded via Make.com: ' + employees.length + ' employees');
+    }
+  } catch(e) { /* silently use DATASET fallback */ }
+}
+
+const MODULES_CATALOG = {
+  "PowerBI":["Power BI Desktop Fundamentals","DAX Formulas & Measures","Power BI Service & Sharing","Advanced Power BI & AI Visuals"],
+  "Data Analysis":["Data Analysis Fundamentals","Excel to Python Data Analysis","Statistical Analysis for HR","Business Intelligence Essentials"],
+  "SQL":["SQL for Beginners","Intermediate SQL & Joins","SQL for Data Analysis","Advanced SQL & Query Optimisation"],
+  "Consulting":["Consulting Skills Essentials","Stakeholder Management","Client Communication & Influence","Strategy & Problem Solving"],
+  "Project Management":["Agile Project Management","PMP Fundamentals","Risk & Resource Planning","Delivery Excellence"],
+  "Generative AI":["Introduction to Generative AI","Prompt Engineering for Analysts","AI Tools for HR & Analytics","Building AI-Powered Workflows"],
+  "Tableau":["Tableau Desktop Fundamentals","Tableau Data Visualisation","Tableau Calculations & LODs","Tableau Server & Publish"]
+};
+
+const LINKS = {
+  "PowerBI":["https://www.udemy.com/course/microsoftpowerbi/","https://learn.microsoft.com/en-us/training/powerplatform/power-bi","https://www.coursera.org/learn/data-analysis-power-bi","https://www.udemy.com/course/power-bi-advanced/"],
+  "Data Analysis":["https://www.udemy.com/course/data-analysis-with-pandas/","https://learn.microsoft.com/en-us/training/paths/data-analytics-microsoft/","https://www.coursera.org/learn/data-analysis","https://www.kaggle.com/learn"],
+  "SQL":["https://www.udemy.com/course/the-complete-sql-bootcamp/","https://learn.microsoft.com/en-us/training/paths/get-started-querying-with-transact-sql/","https://www.coursera.org/learn/sql-for-data-science","https://www.udemy.com/course/sql-advanced/"],
+  "Consulting":["https://www.udemy.com/course/consulting-skills-masterclass/","https://www.coursera.org/learn/strategic-planning-execution","https://www.linkedin.com/learning/consulting-foundations","https://www.udemy.com/course/business-analysis-masterclass/"],
+  "Project Management":["https://www.udemy.com/course/pm-masterclass/","https://www.pmi.org/certifications/project-management-pmp","https://www.coursera.org/learn/project-management","https://learn.microsoft.com/en-us/training/paths/project-management/"],
+  "Generative AI":["https://www.udemy.com/course/generative-ai-for-everyone/","https://learn.microsoft.com/en-us/training/paths/introduction-generative-ai/","https://www.coursera.org/learn/generative-ai-for-everyone","https://www.udemy.com/course/prompt-engineering/"],
+  "Tableau":["https://www.udemy.com/course/tableau10/","https://www.tableau.com/learn/training","https://www.coursera.org/learn/analytics-tableau","https://www.udemy.com/course/tableau-advanced/"]
+};
+
+const CERT_MAP = {
+  "PowerBI":["Microsoft PL-300: Power BI Data Analyst","Google Data Analytics Certificate"],
+  "Data Analysis":["Microsoft Data Analyst Associate (DA-100)","IBM Data Analyst Professional Certificate"],
+  "SQL":["Microsoft Azure Data Fundamentals (DP-900)","Oracle Database SQL Certified Associate"],
+  "Consulting":["CBAP – Certified Business Analysis Professional","PMI Professional in Business Analysis (PMI-PBA)"],
+  "Project Management":["PMP Certification","PRINCE2 Foundation"],
+  "Generative AI":["Microsoft Azure AI Fundamentals (AI-900)","Google Cloud Generative AI Certificate"],
+  "Tableau":["Tableau Desktop Specialist","Tableau Certified Data Analyst"]
+};
+
+const CERT_LINKS = {
+  "PowerBI":["https://learn.microsoft.com/en-us/certifications/power-bi-data-analyst-associate/","https://grow.google/certificates/data-analytics/"],
+  "Data Analysis":["https://learn.microsoft.com/en-us/certifications/data-analyst-associate/","https://www.coursera.org/professional-certificates/ibm-data-analyst"],
+  "SQL":["https://learn.microsoft.com/en-us/certifications/azure-data-fundamentals/","https://education.oracle.com/oracle-database-sql-certified-associate"],
+  "Consulting":["https://www.iiba.org/certifications/cbap/","https://www.pmi.org/certifications/business-analysis-pba"],
+  "Project Management":["https://www.pmi.org/certifications/project-management-pmp","https://www.prince2.com"],
+  "Generative AI":["https://learn.microsoft.com/en-us/certifications/azure-ai-fundamentals/","https://cloud.google.com/learn/certification"],
+  "Tableau":["https://www.tableau.com/learn/certification/desktop-specialist","https://www.tableau.com/learn/certification/certified-data-analyst"]
+};
+
+// STATE
+let CUR = null, busy = false, hist = [], chatSessions = [], activeChatId = null;
+const modDone = {};
+var MGMT_DATA = [];
+
+// ── LOCALSTORAGE HELPERS ──
+function lsKey(suffix) {
+  return 'ascendra_' + (CUR ? CUR.id : 'guest') + '_' + suffix;
+}
+function saveSessions() {
+  try { localStorage.setItem(lsKey('sessions'), JSON.stringify(chatSessions)); } catch(e) {}
+}
+function loadSessions() {
+  try {
+    var raw = localStorage.getItem(lsKey('sessions'));
+    return raw ? JSON.parse(raw) : [];
+  } catch(e) { return []; }
+}
+function saveEmployeeId(id) {
+  try { localStorage.setItem('ascendra_employeeId', id); } catch(e) {}
+}
+function getSavedEmployeeId() {
+  try { return localStorage.getItem('ascendra_employeeId') || ''; } catch(e) { return ''; }
+}
+
+// ── MARKED.JS SETUP ──
+function setupMarked() {
+  if (typeof marked === 'undefined') return;
+  marked.setOptions({
+    breaks: true,
+    gfm: true
+  });
+}
+
+// ── SAFE MARKDOWN PARSER ──
+function parseMarkdown(raw) {
+  // Fallback: if marked.js not loaded, use fmtAI
+  if (typeof marked === 'undefined') return fmtAI(raw);
+  var html = marked.parse(raw);
+  // Sanitize with DOMPurify if available, otherwise use safe subset
+  if (typeof DOMPurify !== 'undefined') {
+    html = DOMPurify.sanitize(html, {
+      ALLOWED_TAGS: ['p','br','strong','em','u','b','i','ul','ol','li','a','h1','h2','h3','h4','h5','h6','blockquote','code','pre','table','thead','tbody','tr','th','td','hr','span'],
+      ALLOWED_ATTR: ['href','target','rel','class']
+    });
+  }
+  // Force links open in new tab
+  html = html.replace(/<a /g, '<a target="_blank" rel="noopener" ');
+  return html;
+}
+
+// UTILS
+function readiness(emp) {
+  if (!emp || !emp.skills || !emp.skills.length) return 0;
+  var s = emp.skills.reduce(function(a, sk) {
+    var reqd = sk.reqd > 0 ? sk.reqd : 3;
+    return a + Math.min(sk.level / reqd, 1);
+  }, 0) / emp.skills.length;
+  return Math.round(s * 100);
+}
+function initials(n) { return n.split(' ').map(function(x){ return x[0]; }).join('').slice(0,2).toUpperCase(); }
+function lc(l) {
+  if (l >= 4) return 'var(--teal)';
+  if (l >= 3) return 'var(--green)';
+  if (l >= 2) return 'var(--amber)';
+  return 'var(--red)';
+}
+function pLabel(p) { return p >= 4 ? 'Critical' : p >= 3 ? 'Important' : 'Exploratory'; }
+function pClass(p) { return p >= 4 ? 'badge-c' : p >= 3 ? 'badge-i' : 'badge-e'; }
+
+// LOGIN
+function doLogin() {
+  var idRaw = document.getElementById('ln-id').value.trim();
+  var nmRaw = document.getElementById('ln-name').value.trim();
+  var errEl = document.getElementById('ln-err');
+
+  // Validate fields are not empty
+  if (!idRaw || !nmRaw) {
+    errEl.textContent = 'Please enter your Employee ID and full name.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  // Normalise: uppercase ID, collapse whitespace in name
+  var id = idRaw.toUpperCase().replace(/\s+/g, '');
+  var nm = nmRaw.replace(/\s+/g, ' ').trim();
+  var nmLower = nm.toLowerCase();
+
+  // ── Strategy 1: exact local match (case-insensitive name) ──
+  var localEmp = null;
+  if (typeof DATASET !== 'undefined') {
+    localEmp = DATASET.find(function(e) {
+      return e.id.toUpperCase() === id && e.name.toLowerCase() === nmLower;
+    });
+    // ── Strategy 2: partial name match (first+last only, handles middle names) ──
+    if (!localEmp) {
+      var nmParts = nmLower.split(' ').filter(Boolean);
+      localEmp = DATASET.find(function(e) {
+        var eParts = e.name.toLowerCase().split(' ').filter(Boolean);
+        return e.id.toUpperCase() === id &&
+          nmParts[0] === eParts[0] &&
+          nmParts[nmParts.length-1] === eParts[eParts.length-1];
+      });
+    }
+    // ── Strategy 3: ID-only match (if user forgot exact name spelling) ──
+    if (!localEmp) {
+      var idMatch = DATASET.find(function(e){ return e.id.toUpperCase() === id; });
+      if (idMatch) {
+        // Warn about name mismatch but let them in
+        errEl.textContent = 'Name not matched — signing in as ' + idMatch.name + '.';
+        errEl.classList.add('show');
+        setTimeout(function(){ errEl.classList.remove('show'); }, 3000);
+        bootstrapSession(idMatch);
+        return;
+      }
+    }
+  }
+
+  if (localEmp) {
+    errEl.classList.remove('show');
+    bootstrapSession(localEmp);
+    return;
+  }
+
+  // ── Strategy 4: Not in local data — try live backend ──
+  errEl.textContent = 'Verifying with backend…';
+  errEl.style.background = '#EFF6FF';
+  errEl.style.color = '#1E40AF';
+  errEl.classList.add('show');
+  var btnEl = document.querySelector('.ln-btn');
+  if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Signing in…'; }
+
+  fetch(WH, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({user_id: id, action: 'get_dashboard', employee_name: nm})
+  })
+  .then(function(res) { return res.text(); })
+  .then(function(raw) {
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = 'Start Session →'; }
+    errEl.style.background = ''; errEl.style.color = '';
+    var emp = null;
+    if (raw && raw.trim()) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && (parsed.id || parsed.employee_id || parsed.EmployeeID || parsed.name)) {
+          emp = normaliseEmployee(parsed, id, nm);
+        }
+      } catch(e) { /* plain text response — ignore */ }
+    }
+    if (!emp) {
+      // Backend gave no data — create a working shell so user can still chat
+      emp = {id:id, name:nm, role:'Capgemini Employee', upcoming:'Next Role', necessity:3, skills:[]};
+    }
+    errEl.classList.remove('show');
+    bootstrapSession(emp);
+  })
+  .catch(function(err) {
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = 'Start Session →'; }
+    errEl.style.background = ''; errEl.style.color = '';
+    // Network error — still create a working shell (offline mode)
+    var emp = {id:id, name:nm, role:'Capgemini Employee', upcoming:'Next Role', necessity:3, skills:[]};
+    errEl.classList.remove('show');
+    bootstrapSession(emp);
+  });
+}
+
+// Normalise different backend response shapes into a standard emp object
+function normaliseEmployee(data, fallbackId, fallbackName) {
+  var id = data.id || data.employee_id || data.EmployeeID || fallbackId;
+  var name = data.name || data.employee_name || data.Name || fallbackName;
+  var role = data.role || data['Current Role'] || data.current_role || 'Capgemini Employee';
+  var upcoming = data.upcoming || data['Upcoming Role'] || data.upcoming_role || 'Next Role';
+  var necessity = parseInt(data.necessity || data['Necessity for Upcoming Role'] || 3, 10);
+  var rawSkills = data.skills || data.Skills || [];
+  var skills = rawSkills.map(function(s) {
+    return {
+      name: s.name || s.SkillName || s.skill || '',
+      type: s.type || 'Technical',
+      level: parseInt(s.level || s.ProficiencyLevel || 0, 10),
+      priority: parseInt(s.priority || s['Priority Level'] || 3, 10),
+      client_exp: parseInt(s.client_exp || s['Client Expectation'] || 3, 10),
+      industry: parseInt(s.industry || s['Industry Relevance'] || 3, 10),
+      reqd: parseInt(s.reqd || s['Reqd Proficiency'] || s.required || 3, 10),
+      gap: parseInt(s.gap || s['Skill Gap'] || 0, 10),
+      learning_reqd: parseInt(s.learning_reqd || s['Learning Reqd'] || 0, 10),
+      readiness_score: parseFloat(s.readiness_score || s['Skill Readiness Score'] || 0),
+      criticality: s.criticality || s['Role Criticality Level'] || 'Medium'
+    };
+  });
+  return {id: id, name: name, role: role, upcoming: upcoming, necessity: necessity, skills: skills};
+}
+
+// Set up the user session — called from both local and backend login paths
+function bootstrapSession(emp) {
+  CUR = emp; hist = []; activeChatId = null;
+  saveEmployeeId(emp.id);
+  try { localStorage.setItem('ascendra_empName', emp.name); } catch(e) {}
+  chatSessions = loadSessions();
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  document.getElementById('tb-av').textContent = initials(emp.name);
+  document.getElementById('tb-name').textContent = emp.name;
+  document.getElementById('tb-role').textContent = emp.role;
+  setupMarked();
+  renderDash(); renderLearn(); renderCerts(); renderMgr(); renderAch();
+  goTab('chat');
+  loadHistory();
+  // Load live Google Sheets data (overrides static DATASET)
+  loadFromGoogleSheets();
+  // Also try Make.com for employee-specific enrichment
+  loadDashboard();
+}
+function doLogout() {
+  CUR = null; hist = []; chatSessions = []; activeChatId = null;
+  try {
+    localStorage.removeItem('ascendra_employeeId');
+    localStorage.removeItem('ascendra_empName');
+  } catch(e) {}
+  document.getElementById('landing').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('ln-id').value = '';
+  document.getElementById('ln-name').value = '';
+  // Reset login button state
+  var btnEl = document.querySelector('.ln-btn');
+  if (btnEl) { btnEl.disabled = false; btnEl.textContent = 'Start Session →'; }
+}
+
+// TABS
+function goTab(id) {
+  var panes = ['chat','dash','learn','cal','cert','mgr','ach'];
+  var chatPane = document.getElementById('chat-pane');
+  var histEl = document.getElementById('chat-hist');
+  panes.forEach(function(p) {
+    var el = document.getElementById(p + '-pane');
+    if (el) { el.classList.remove('on'); }
+  });
+  chatPane.classList.remove('on');
+  document.querySelectorAll('.top-tab').forEach(function(t){ t.classList.remove('on'); });
+  var activeTab = document.getElementById('ttab-' + id);
+  if (activeTab) activeTab.classList.add('on');
+  if (id === 'chat') {
+    chatPane.classList.add('on');
+    histEl.classList.add('show');
+    renderChatHist();
+  } else {
+    histEl.classList.remove('show');
+    var pane = document.getElementById(id + '-pane');
+    if (pane) pane.classList.add('on');
+    if (id === 'cal') renderCal();
+    if (id === 'mgr') { renderMgr(); loadManagerData().then(function(){ renderMgr(); }); }
+  }
+}
+
+// CHAT HISTORY
+function renderChatHist() {
+  var list = document.getElementById('ch-list');
+  if (!chatSessions.length) {
+    list.innerHTML = '<div class="ch-empty">Start your first conversation<br/>by asking anything below.</div>';
+    return;
+  }
+  list.innerHTML = chatSessions.slice().reverse().map(function(s) {
+    return '<button class="ch-item' + (s.id === activeChatId ? ' on' : '') + '" onclick="loadChat(\'' + s.id + '\')">' +
+      '<div class="ch-item-title">' + s.title + '</div>' +
+      '<div class="ch-item-time">' + s.time + '</div>' +
+      '</button>';
+  }).join('');
+}
+function saveCurrentChat(firstMsg) {
+  if (!firstMsg) return;
+  var id = activeChatId || ('ch_' + Date.now());
+  activeChatId = id;
+  var existing = chatSessions.find(function(s){ return s.id === id; });
+  var title = firstMsg.length > 38 ? firstMsg.slice(0, 38) + '...' : firstMsg;
+  var time = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  if (existing) { existing.hist = hist.slice(); existing.time = time; }
+  else { chatSessions.push({id:id, title:title, time:time, hist:hist.slice()}); }
+  // Persist to localStorage
+  saveSessions();
+  renderChatHist();
+}
+function loadChat(id) {
+  var s = chatSessions.find(function(x){ return x.id === id; });
+  if (!s) return;
+  activeChatId = id;
+  hist = s.hist.slice();
+  var msgs = document.getElementById('msgs');
+  var empty = document.getElementById('empty-chat');
+  if (empty) empty.remove();
+  msgs.innerHTML = '';
+  s.hist.forEach(function(m) {
+    if (m.role === 'user') addMsg('usr', m.content);
+    else addMsg('ai', m.content);
+  });
+  renderChatHist();
+}
+function newChat() {
+  activeChatId = null; hist = [];
+  document.getElementById('msgs').innerHTML =
+    '<div class="empty-chat" id="empty-chat">' +
+    '<div style="font-size:26px;font-weight:800;color:var(--blue);font-family:var(--fh);margin-bottom:7px">Ascendra</div>' +
+    '<div class="e-h">New Conversation</div>' +
+    '<div class="e-s">Ask anything about your learning journey.</div>' +
+    '</div>';
+  renderChatHist();
+}
+
+// ── RENDER MESSAGE (clean public API for dynamic rendering) ──
+function renderMessage(role, content) {
+  addMsg(role, content);
+}
+
+// CHAT
+function resz() {
+  var t = document.getElementById('ci');
+  t.style.height = 'auto';
+  t.style.height = Math.min(t.scrollHeight, 110) + 'px';
+}
+function updSnd() {
+  var v = document.getElementById('ci').value.trim();
+  document.getElementById('snd').classList.toggle('on', v.length > 0 && !busy);
+}
+function fmtAI(txt) {
+  txt = txt.replace(/\*\*(.*?)\*\*/g, '$1').replace(/\*(.*?)\*/g, '$1').replace(/#{1,6}\s/g, '');
+  var lines = txt.split('\n').filter(function(l){ return l.trim(); });
+  var html = '', inL = false, num = 0;
+  lines.forEach(function(line) {
+    line = line.trim();
+    line = line.replace(/(https?:\/\/[^\s<>"]+)/g, function(url) {
+      var c = url.replace(/[.,;:!?)]+$/, '');
+      return '<a href="' + c + '" target="_blank" rel="noopener">' + c + '</a>';
+    });
+    var nm = line.match(/^(\d+)[.)]\s+(.+)/);
+    if (nm) {
+      if (!inL) { html += '<div>'; inL = true; num = 0; }
+      num++;
+      html += '<div class="ai-li"><div class="ai-num">' + num + '</div><div class="ai-txt">' + nm[2] + '</div></div>';
+      return;
+    }
+    if (line.match(/^[-•]\s+/)) {
+      if (!inL) { html += '<div>'; inL = true; }
+      var c = line.replace(/^[-•]\s+/, '');
+      html += '<div class="ai-li"><div class="ai-dot"></div><div class="ai-txt">' + c + '</div></div>';
+      return;
+    }
+    if (inL) { html += '</div>'; inL = false; }
+    if (line === line.toUpperCase() && line.length > 3 && line.length < 60 && !line.match(/https?/)) {
+      html += '<div class="ai-h">' + line + '</div>';
+      return;
+    }
+    html += '<p>' + line + '</p>';
+  });
+  if (inL) html += '</div>';
+  return html;
+}
+function aiAv() { return '<div class="m-aav">A</div>'; }
+function addMsg(role, text) {
+  var msgs = document.getElementById('msgs');
+  var row = document.createElement('div');
+  row.className = 'mrow' + (role === 'usr' ? ' u' : '');
+  if (role === 'ai') {
+    // Use markdown parser for rich formatting (bold, italic, underline, lists, links)
+    var formatted = parseMarkdown(text);
+    row.innerHTML = aiAv() + '<div class="bbl ai md-body">' + formatted + '</div>';
+  } else {
+    row.innerHTML = '<div class="bbl usr">' + text.replace(/</g, '&lt;') + '</div><div class="m-uav">' + initials(CUR.name) + '</div>';
+  }
+  msgs.appendChild(row);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ── LOAD CHAT HISTORY FROM WEBHOOK ──
+async function loadHistory() {
+  if (!CUR) return;
+  // Show any locally-stored sessions immediately (instant feedback)
+  renderChatHist();
+  try {
+    var res = await fetch(WH, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({user_id: CUR.id, action: 'load_history'})
+    });
+    if (!res.ok) return;
+    var raw = await res.text();
+    if (!raw || !raw.trim()) return;
+    // Try to parse as JSON array of {role, content} messages
+    var parsed;
+    try { parsed = JSON.parse(raw); } catch(e) { return; }
+    if (!Array.isArray(parsed) || !parsed.length) return;
+    // If webhook returned history, restore it as a session
+    var existingWH = chatSessions.find(function(s){ return s.id === 'wh_history'; });
+    var histArr = parsed.filter(function(m){ return m.role && m.content; });
+    if (!histArr.length) return;
+    if (existingWH) {
+      existingWH.hist = histArr;
+      existingWH.time = 'Restored';
+    } else {
+      chatSessions.unshift({
+        id: 'wh_history',
+        title: 'Previous Session',
+        time: 'Restored',
+        hist: histArr
+      });
+    }
+    saveSessions();
+    renderChatHist();
+  } catch(e) {
+    // Webhook load_history not supported — silently ignore, local sessions still work
+  }
+}
+// ── LOAD DASHBOARD DATA FROM BACKEND ──
+async function loadDashboard() {
+  if (!CUR) return;
+  // First try: use already-loaded Google Sheets data
+  if (SHEET_DATA_LOADED && MGMT_DATA.length) {
+    var sheetEmp = MGMT_DATA.find(function(e){ return e.id === CUR.id; });
+    if (sheetEmp && sheetEmp.skills && sheetEmp.skills.length) {
+      CUR.skills   = sheetEmp.skills;
+      CUR.role     = sheetEmp.role     || CUR.role;
+      CUR.upcoming = sheetEmp.upcoming || CUR.upcoming;
+      document.getElementById('tb-role').textContent = CUR.role;
+      renderDash(); renderLearn(); renderCerts(); renderAch();
+      return; // no need to call webhook
+    }
+  }
+  // Second try: Make.com webhook with action=get_dashboard
+  try {
+    var res = await fetch(WH, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({user_id: CUR.id, action: 'get_dashboard', employee_name: CUR.name})
+    });
+    if (!res.ok) return;
+    var raw = await res.text();
+    if (!raw || !raw.trim()) return;
+    var parsed;
+    try { parsed = JSON.parse(raw); } catch(e) { return; }
+    if (!parsed) return;
+    var updated = normaliseEmployee(parsed, CUR.id, CUR.name);
+    if (updated.skills && updated.skills.length > 0) {
+      CUR.skills   = updated.skills;
+      CUR.role     = updated.role     !== 'Capgemini Employee' ? updated.role     : CUR.role;
+      CUR.upcoming = updated.upcoming !== 'Next Role'          ? updated.upcoming : CUR.upcoming;
+      document.getElementById('tb-role').textContent = CUR.role;
+      renderDash(); renderLearn(); renderCerts(); renderAch();
+    }
+  } catch(e) { /* silent — local DATASET stays in use */ }
+}
+
+// ── LOAD MANAGER DATA FROM BACKEND ──
+async function loadManagerData() {
+  try {
+    var res = await fetch(WH, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({user_id: CUR ? CUR.id : 'manager', action: 'get_manager_data'})
+    });
+    if (!res.ok) return;
+    var raw = await res.text();
+    if (!raw || !raw.trim()) return;
+    var parsed = JSON.parse(raw);
+    // If backend returns array of employees, update DATASET_LIVE
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      window.DATASET_LIVE = parsed.map(function(d) {
+        return normaliseEmployee(d, d.id || d.EmployeeID || '', d.name || d.Name || '');
+      });
+    }
+  } catch(e) { /* silent — use DATASET */ }
+}
+
+function addTyping() {
+  var msgs = document.getElementById('msgs');
+  var id = 't' + Date.now();
+  var row = document.createElement('div');
+  row.className = 'mrow'; row.id = id;
+  row.innerHTML = aiAv() + '<div class="bbl ai"><div class="tdots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>';
+  msgs.appendChild(row);
+  msgs.scrollTop = msgs.scrollHeight;
+  return id;
+}
+async function sendChat(txt) {
+  var inp = document.getElementById('ci');
+  var msg = (txt !== undefined ? txt : inp.value).trim();
+  if (!msg || busy || !CUR) return;
+  inp.value = ''; inp.style.height = 'auto';
+  busy = true; updSnd();
+  var e = document.getElementById('empty-chat');
+  if (e) e.remove();
+  addMsg('usr', msg);
+  hist.push({role:'user', content:msg});
+  if (hist.length > 12) hist = hist.slice(-12);
+  var tid = addTyping();
+  var skills = CUR.skills || [];
+  var skillCtx = skills.length
+    ? skills.map(function(s) {
+        return s.name + ': level ' + s.level + '/5, required ' + s.reqd + '/5, gap ' + s.gap + ', priority ' + pLabel(s.priority) + ', readiness ' + Math.round(s.readiness_score * 100) + '%';
+      }).join('; ')
+    : 'Skill data not yet loaded from Google Sheets.';
+  var gapSkills = skills.filter(function(s){ return s.gap > 0; }).map(function(s){ return s.name + '(gap:' + s.gap + ')'; }).join(',');
+  var sysPrompt = 'You are Ascendra, an expert L&D coach at Capgemini for ' + CUR.name + ', a ' + CUR.role + ' targeting ' + CUR.upcoming + '. Their overall role readiness is ' + readiness(CUR) + '%. Skills: ' + skillCtx + '. Skill gaps: ' + (gapSkills || 'none') + '. RULES: Answer ONLY what is asked. Use the employee skill data provided to give specific, data-driven advice. When recommending courses, ALWAYS prioritise Udemy first (free for Capgemini employees), then Microsoft Learn, then Coursera. When asked for a learning plan, use markdown and output: 1) **Skill Gap Matrix** table (Skill | Current | Required | Gap | Priority), 2) **Weekly Schedule** with time slots, 3) **Recommended Courses** with clickable links. Use **bold**, *italics*, and bullet/numbered lists. For follow-up questions, use the full conversation context provided. Under 200 words unless detail is requested.';
+  try {
+    var res = await fetch(WH, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        user_id: CUR.id,
+        action: 'chat',
+        message: msg,
+        employee_name: CUR.name,
+        role: CUR.role,
+        readiness: readiness(CUR),
+        skills: skillCtx,
+        system_override: sysPrompt,
+        history: JSON.stringify(hist.slice(0,-1))
+      })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    var raw = await res.text();
+    if (!raw || !raw.trim()) raw = 'I received your message but could not generate a response.';
+    // Handle both plain-text and JSON {response, history} from backend
+    var responseText = raw;
+    try {
+      var parsedResp = JSON.parse(raw);
+      if (parsedResp && parsedResp.response) {
+        responseText = parsedResp.response;
+        if (Array.isArray(parsedResp.history)) { hist = parsedResp.history; }
+      }
+    } catch(e) { /* plain text — use as-is */ }
+    hist.push({role:'assistant', content:responseText});
+    var tidEl = document.getElementById(tid);
+    if (tidEl) tidEl.remove();
+    addMsg('ai', responseText);
+  } catch(err) {
+    var tidEl2 = document.getElementById(tid);
+    if (tidEl2) tidEl2.remove();
+    addMsg('ai', 'Unable to fetch data. Please check your connection and ensure your Make.com scenario is active.');
+  }
+  saveCurrentChat(hist.find(function(m){ return m.role === 'user'; }).content || msg);
+  busy = false; updSnd();
+}
+
+// DASHBOARD
+function renderDash() {
+  if (!CUR) return;
+  // If skills not yet loaded, show placeholder and let loadDashboard fill them in
+  if (!CUR.skills || !CUR.skills.length) {
+    document.getElementById('d-title').textContent = CUR.name + "'s Dashboard";
+    document.getElementById('d-sub').textContent = CUR.role + ' → ' + CUR.upcoming;
+    document.getElementById('d-impact').innerHTML = '<div style="font-size:13px;color:rgba(255,255,255,.8);padding:10px 0">⏳ Loading your dashboard…</div>';
+    document.getElementById('d-kpi').innerHTML = '';
+    document.getElementById('d-certs').innerHTML = '';
+    document.getElementById('d-ring').innerHTML = '<div style="color:#fff;font-size:12px;opacity:.7">Loading…</div>';
+    document.getElementById('d-skills').innerHTML = '<div style="color:var(--muted);font-size:12px;padding:10px 0">Fetching skill data from Google Sheets…</div>';
+    document.getElementById('d-chart').innerHTML = '';
+    return;
+  }
+  var r = readiness(CUR);
+  document.getElementById('d-title').textContent = CUR.name + "'s Dashboard";
+  document.getElementById('d-sub').textContent = CUR.role + ' \u2192 ' + CUR.upcoming + ' \u00b7 Readiness: ' + r + '%';
+  var gaps = CUR.skills.filter(function(s){ return s.gap > 0; }).length;
+  var streak = Math.floor(Math.random() * 14) + 1;
+  var impactScore = Math.min(100, Math.round(r * 0.65 + (CUR.skills.length / 7) * 35));
+
+  // Impact banner
+  var impColor = impactScore >= 70 ? '\ud83d\udfe2 Strong momentum' : impactScore >= 45 ? '\ud83d\udfe1 Building momentum' : '\ud83d\udd34 Needs focus';
+  document.getElementById('d-impact').innerHTML =
+    '<div style="font-size:32px">\ud83d\udca1</div>' +
+    '<div style="flex:1">' +
+      '<div style="font-size:10px;opacity:.8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">Learning Impact Score</div>' +
+      '<div style="font-size:26px;font-weight:800;font-family:var(--fh);line-height:1">' + impactScore + '<span style="font-size:13px;opacity:.7"> / 100</span></div>' +
+      '<div style="font-size:11px;opacity:.8;margin-top:3px">' + impColor + '</div>' +
+    '</div>' +
+    '<div style="text-align:center;background:rgba(255,255,255,.15);border-radius:10px;padding:12px 16px">' +
+      '<div style="font-size:22px;font-weight:800;font-family:var(--fh)">\ud83d\udd25 ' + streak + '</div>' +
+      '<div style="font-size:10px;opacity:.8;margin-top:2px">Day Streak</div>' +
+    '</div>';
+
+  // KPI strip
+  var gapColor = gaps > 0 ? 'var(--amber)' : 'var(--green)';
+  var gapDelta = gaps > 0 ? gaps + ' skills need work' : 'All skills met!';
+  document.getElementById('d-kpi').innerHTML = [
+    {label:'Role Readiness', val:r+'%', delta:r>=70?'&#8593; On track':'Needs focus', up:r>=70, color:'var(--teal)'},
+    {label:'Skills Tracked', val:CUR.skills.length, delta:CUR.skills.length+' active skills', up:true, color:'var(--blue)'},
+    {label:'Skill Gaps', val:gaps, delta:gapDelta, up:gaps===0, color:gapColor},
+    {label:'Target Role', val:CUR.upcoming.split(' ').slice(0,2).join(' '), delta:'Next progression', up:true, color:'var(--purple)'}
+  ].map(function(s) {
+    return '<div class="kpi-card">' +
+      '<div class="kpi-label">' + s.label + '</div>' +
+      '<div class="kpi-val" style="color:' + s.color + ';font-size:' + (String(s.val).length > 6 ? '14px' : '20px') + '">' + s.val + '</div>' +
+      '<div class="kpi-delta ' + (s.up ? 'up' : 'dn') + '">' + s.delta + '</div>' +
+      '</div>';
+  }).join('');
+
+  // Premium certs
+  var PREMIUM = [
+    {org:'AIHR', ic:'\ud83c\udf93', name:'HR Analytics Certificate', reqSkill:'Data Analysis', reqLevel:3},
+    {org:'Microsoft', ic:'\ud83e\ude9f', name:'PL-300 Power BI Analyst', reqSkill:'PowerBI', reqLevel:4},
+    {org:'Azure AI', ic:'\u2601\ufe0f', name:'AI-900 Azure AI Fundamentals', reqSkill:'Generative AI', reqLevel:3}
+  ];
+  document.getElementById('d-certs').innerHTML = PREMIUM.map(function(c) {
+    var sk = CUR.skills.find(function(s){ return s.name === c.reqSkill; });
+    var eligible = sk && sk.level >= c.reqLevel;
+    var statusText = eligible ? '\u2713 Eligible' : (sk ? 'Level ' + sk.level + '/' + c.reqLevel + ' needed' : 'Skill not tracked');
+    return '<div class="cert-premium-card ' + (eligible ? 'eligible' : '') + '">' +
+      '<div style="font-size:24px;margin-bottom:5px">' + c.ic + '</div>' +
+      '<div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px">' + c.name + '</div>' +
+      '<div style="font-size:10px;font-weight:700;color:var(--blue);margin-bottom:8px">' + c.org + '</div>' +
+      '<span class="pill ' + (eligible ? 'pill-g' : 'pill-r') + '" style="font-size:10px">' + statusText + '</span>' +
+      '</div>';
+  }).join('');
+
+  // Readiness ring
+  var circ = 2 * Math.PI * 34, fill = circ * (r / 100);
+  document.getElementById('d-ring').innerHTML =
+    '<svg width="80" height="80" style="transform:rotate(-90deg)">' +
+      '<circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="7"/>' +
+      '<circle cx="40" cy="40" r="34" fill="none" stroke="white" stroke-width="7" stroke-dasharray="' + fill.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-linecap="round"/>' +
+      '<text x="40" y="45" text-anchor="middle" style="transform:rotate(90deg) translate(0,-80px);font-size:15px;font-weight:800;fill:white;font-family:Fraunces,serif">' + r + '</text>' +
+    '</svg>' +
+    '<div style="font-size:13px;font-weight:700;text-align:center;color:#fff;margin-top:6px">Role Readiness</div>' +
+    '<div style="font-size:11px;opacity:.8;color:#fff;text-align:center">' + CUR.upcoming + '</div>' +
+    '<div style="font-size:10px;opacity:.65;color:#fff;text-align:center;margin-top:2px">' + (r >= 70 ? 'On track' : 'Needs focus') + '</div>';
+
+  // Skills matrix
+  document.getElementById('d-skills').innerHTML = CUR.skills.map(function(s) {
+    var segs = '';
+    for (var i = 0; i < 5; i++) segs += '<div class="seg' + (i < s.level ? ' f' : '') + '"></div>';
+    var gapHtml = s.gap > 0 ? '<span style="font-size:10px;color:var(--amber);font-weight:600">gap ' + s.gap + '</span>' : '';
+    return '<div class="skill-row">' +
+      '<span class="sk-n">' + s.name + '</span>' +
+      '<div class="seg-bar">' + segs + '</div>' +
+      '<div class="sk-meta">' +
+        '<span class="sk-lvl">' + s.level + '/' + s.reqd + '</span>' +
+        gapHtml +
+        '<span class="badge ' + pClass(s.priority) + '" style="font-size:9px">' + pLabel(s.priority) + '</span>' +
+      '</div>' +
+      '</div>';
+  }).join('');
+
+  // Weekly chart — dynamically derived from skill gaps and readiness
+  var wk = ['W1','W2','W3','W4','W5','W6'];
+  var gapCount = (CUR.skills || []).filter(function(s){ return (s.gap||0) > 0; }).length;
+  var baseTarget = Math.max(2, Math.min(5, gapCount + 2));
+  var pl = [baseTarget,baseTarget+1,baseTarget,baseTarget+2,baseTarget+1,baseTarget];
+  var cr = r / 100;
+  var ac = pl.map(function(p, i){
+    return i < 5 ? Math.max(0, Math.round(p * (cr * 0.85 + Math.random() * 0.25))) : 0;
+  });
+  document.getElementById('d-chart').innerHTML = wk.map(function(w, i) {
+    var barColor = ac[i] < pl[i] ? 'var(--amber)' : 'var(--teal)';
+    return '<div class="wk-col">' +
+      '<div class="wk-pr">' +
+        '<div style="flex:1;height:' + (pl[i]*10) + 'px;background:rgba(0,112,173,.18);border-radius:3px 3px 0 0"></div>' +
+        '<div style="flex:1;height:' + (Math.min(ac[i],pl[i])*10) + 'px;background:' + barColor + ';border-radius:3px 3px 0 0"></div>' +
+      '</div>' +
+      '<span class="wk-lbl">' + w + '</span>' +
+      '</div>';
+  }).join('');
+}
+
+// LEARNING
+function renderLearn() {
+  if (!CUR) return;
+  if (!CUR.skills || !CUR.skills.length) {
+    document.getElementById('l-mods').innerHTML = '<div style="color:var(--muted);font-size:12px;padding:16px 0">⏳ Loading modules from Google Sheets…</div>';
+    document.getElementById('l-prog-lbl').textContent = '';
+    return;
+  }
+  var streak = Math.floor(Math.random() * 12) + 1;
+  var debt = Math.max(0, (3 - Math.floor(Math.random() * 3))).toFixed(1);
+  document.getElementById('l-streak').textContent = streak + ' days';
+  document.getElementById('l-debt').textContent = debt + 'h';
+  var done = 0, total = 0;
+  var html = CUR.skills.map(function(sk) {
+    var mods = MODULES_CATALOG[sk.name] || [sk.name + ' Fundamentals', sk.name + ' Advanced'];
+    var links = LINKS[sk.name] || ['https://www.udemy.com', 'https://learn.microsoft.com'];
+    return mods.map(function(m, i) {
+      var key = sk.name + '_' + i;
+      if (modDone[key] === undefined) modDone[key] = Math.random() < 0.3;
+      total++;
+      if (modDone[key]) done++;
+      var diff = i === 0 ? 'Beginner' : i === 1 ? 'Intermediate' : 'Advanced';
+      var dc = i === 0 ? 'diff-e' : i === 1 ? 'diff-m' : 'diff-h';
+      var url = links[i % links.length];
+      var isUdemy = url.indexOf('udemy') !== -1;
+      var isMSLearn = url.indexOf('microsoft') !== -1;
+      var srcLabel = isUdemy ? '\ud83c\udf93 Udemy (Free)' : (isMSLearn ? '\ud83d\udcd8 MS Learn' : 'Open \u2197');
+      var srcColor = isUdemy ? 'var(--blue)' : (isMSLearn ? '#005A9E' : 'var(--muted)');
+      var gapBadge = sk.gap > 0 ? '<span style="color:var(--amber);font-weight:600;font-size:10px">Gap: ' + sk.gap + '</span>' : '';
+      var icContent = modDone[key] ? '\u2705' : (sk.gap > 0 ? '\u26a1' : '\ud83d\udcd6');
+      var icBg = sk.gap > 0 ? '#FEF3C7' : 'var(--blue-l)';
+      var actHtml = modDone[key]
+        ? '<span class="mod-done">\u2713 Done</span>'
+        : '<button class="btn-p" style="font-size:11px;padding:5px 12px" onclick="markDone(\'' + key + '\',this)">Start</button>';
+      return '<div class="mod-card">' +
+        '<div class="mod-ic" style="background:' + icBg + '">' + icContent + '</div>' +
+        '<div class="mod-info">' +
+          '<div class="mod-title">' + m + '</div>' +
+          '<div class="mod-meta">' +
+            '<span class="badge ' + pClass(sk.priority) + '">' + sk.name + '</span>' +
+            '<span class="diff ' + dc + '">' + diff + '</span>' +
+            '<span>~' + (30 + i * 15) + ' min</span>' +
+            gapBadge +
+            '<a href="' + url + '" target="_blank" rel="noopener" style="color:' + srcColor + ';font-size:10px;font-weight:700;text-decoration:none">' + srcLabel + '</a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mod-acts">' + actHtml + '</div>' +
+        '</div>';
+    }).join('');
+  }).join('');
+  document.getElementById('l-mods').innerHTML = html;
+  var pct = total > 0 ? Math.round(done / total * 100) : 0;
+  document.getElementById('l-prog-lbl').textContent = pct + '% complete (' + done + '/' + total + ' modules)';
+  document.getElementById('l-prog-bar').style.width = pct + '%';
+}
+function markDone(key, btn) {
+  modDone[key] = true;
+  btn.closest('.mod-card').querySelector('.mod-ic').textContent = '\u2705';
+  btn.parentNode.innerHTML = '<span class="mod-done">\u2713 Done</span>';
+  renderLearn();
+}
+
+// CERTS
+function renderCerts() {
+  if (!CUR) return;
+  var html = CUR.skills.map(function(sk) {
+    var certs = CERT_MAP[sk.name] || [sk.name + ' Professional Certificate'];
+    var links = CERT_LINKS[sk.name] || ['https://www.coursera.org'];
+    var pct = Math.round((sk.level / sk.reqd) * 100);
+    var clipped = Math.min(pct, 100);
+    return certs.map(function(c, i) {
+      var ready = pct >= 80, ip = pct >= 50 && pct < 80;
+      var status, sc, pill;
+      if (ready) { status = 'Ready'; sc = 'var(--green)'; pill = 'pill-g'; }
+      else if (ip) { status = 'In Progress'; sc = 'var(--amber)'; pill = 'pill-a'; }
+      else { status = 'Not Ready'; sc = 'var(--red)'; pill = 'pill-r'; }
+      var icBg = ready ? '#D1FAE5' : (ip ? '#FEF3C7' : '#FEE2E2');
+      var url = links[i % links.length] || 'https://www.coursera.org';
+      var btnLabel = ready ? 'Book Exam' : 'Start Prep';
+      return '<div class="cert-card">' +
+        '<div class="cert-ic" style="background:' + icBg + '">\ud83c\udfc6</div>' +
+        '<div class="cert-info">' +
+          '<div class="cert-name">' + c + '</div>' +
+          '<div class="cert-sub">' + sk.name + ' \u00b7 Readiness: ' + clipped + '% \u00b7 Gap: ' + sk.gap + '</div>' +
+          '<div class="prog-bar"><div class="prog-fill" style="width:' + clipped + '%;background:' + sc + '"></div></div>' +
+        '</div>' +
+        '<div class="cert-acts">' +
+          '<span class="pill ' + pill + '">' + status + '</span>' +
+          '<a href="' + url + '" target="_blank" rel="noopener" class="btn-s" style="font-size:11px;padding:5px 10px;text-decoration:none">' + btnLabel + ' \u2197</a>' +
+        '</div>' +
+        '</div>';
+    }).join('');
+  }).join('');
+  document.getElementById('c-list').innerHTML = html || '<p style="color:var(--muted);font-size:13px">No certifications available.</p>';
+}
+
+// CALENDAR
+function renderCal() {
+  if (!CUR) return;
+  var days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  var today = new Date().getDay();
+  var todayIdx = today === 0 ? 6 : today - 1;
+  var dayNums = [14,15,16,17,18,19,20];
+  var gaps = CUR.skills.filter(function(s){ return s.gap > 0; });
+  function sn(sk) { return sk ? sk.name.split(' ')[0] : 'Study'; }
+  var slots = [
+    gaps[0] ? [{type:'plan',label:'8-9 AM: '+sn(gaps[0])}] : [],
+    gaps[1] ? [{type:'plan',label:'7-9 PM: '+sn(gaps[1])}] : [{type:'done',label:'Review \u2713'}],
+    gaps[0] ? [{type:'miss',label:'Missed '+sn(gaps[0])}] : [],
+    gaps[1] ? [{type:'plan',label:'7-8 PM: '+sn(gaps[1])},{type:'done',label:'Done \u2713'}] : [],
+    gaps[2] ? [{type:'plan',label:'6-7 PM: '+sn(gaps[2])}] : [],
+    [{type:'done',label:'9 AM Review \u2713'},{type:'plan',label:'2 PM: Practice'}],
+    []
+  ];
+  document.getElementById('cal-grid').innerHTML = days.map(function(d, i) {
+    var slotHtml = (slots[i] || []).map(function(s) {
+      return '<span class="cal-slot ' + s.type + '">' + s.label + '</span>';
+    }).join('');
+    return '<div class="cal-day' + (i === todayIdx ? ' today' : '') + '">' +
+      '<div class="cal-day-label">' + d + '</div>' +
+      '<div class="cal-day-num">' + dayNums[i] + '</div>' +
+      slotHtml +
+      '</div>';
+  }).join('');
+  var planned = 8, completed = 5, debt = 3;
+  document.getElementById('cal-summary').innerHTML =
+    '<div style="display:flex;flex-direction:column;gap:9px">' +
+    '<div style="display:flex;justify-content:space-between"><span style="font-size:12px;font-weight:600">Planned</span><span style="font-weight:800;color:var(--blue)">' + planned + 'h</span></div>' +
+    '<div class="prog-bar"><div class="prog-fill" style="width:' + Math.round(completed/planned*100) + '%;background:var(--teal)"></div></div>' +
+    '<div style="display:flex;justify-content:space-between"><span style="font-size:12px;font-weight:600">Completed</span><span style="font-weight:800;color:var(--teal)">' + completed + 'h</span></div>' +
+    '<div style="font-size:11px;color:var(--amber);font-weight:600;margin-top:2px">\u23f3 Learning debt: ' + debt + 'h this week</div>' +
+    '<button class="teams-btn" style="width:100%;justify-content:center;margin-top:4px" onclick="openCalendar(\'Ascendra Weekly Learning Plan\', \'Skill gap sessions: \' + (CUR ? CUR.skills.filter(function(s){return s.gap>0;}).map(function(s){return s.name;}).join(\', \') : \'\'))">\ud83d\udfe3 Add Plan to Teams</button>' +
+    '</div>';
+  var sug = (gaps.length ? gaps : CUR.skills).slice(0, 3);
+  var sugSlots = ['Mon 7-9 PM', 'Wed 8-10 PM', 'Fri 6-8 PM'];
+  document.getElementById('cal-suggestions').innerHTML =
+    '<div style="font-size:11px;color:var(--muted);margin-bottom:9px">Based on your skill gaps:</div>' +
+    sug.map(function(s, i) {
+      return '<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 9px;background:var(--bg);border-radius:7px;margin-bottom:6px">' +
+        '<div><div style="font-size:11px;font-weight:700">' + s.name + '</div><div style="font-size:9px;color:var(--muted)">' + (sugSlots[i] || 'Flexible') + '</div></div>' +
+        '<button class="teams-btn" style="padding:3px 9px;font-size:10px" onclick="openCalendar(\'Ascendra: \' + s.name + \' Session\', \'Focused session for \' + s.name + \' (gap: \' + s.gap + \')\')">+ Teams</button>' +
+        '</div>';
+    }).join('');
+}
+
+// MANAGER
+function mgrSearch() {
+  var q = document.getElementById('mgr-search').value.trim().toLowerCase();
+  if (!q) { document.getElementById('emp-profile').style.display = 'none'; return; }
+  var emp = DATASET.find(function(e){ return e.id.toLowerCase() === q || e.name.toLowerCase().indexOf(q) !== -1; });
+  if (!emp) {
+    document.getElementById('emp-profile').innerHTML = '<p style="color:var(--muted);font-size:13px">No employee found. Try PNR-1001 to PNR-1100.</p>';
+    document.getElementById('emp-profile').style.display = 'block';
+    return;
+  }
+  var r = readiness(emp);
+  var sc = r >= 70 ? 'var(--green)' : r >= 45 ? 'var(--amber)' : 'var(--red)';
+  var pillBg = r >= 70 ? '#D1FAE5' : r >= 45 ? '#FEF3C7' : '#FEE2E2';
+  document.getElementById('emp-profile').style.display = 'block';
+  var skillCards = emp.skills.map(function(s) {
+    var segs = '';
+    for (var i = 0; i < 5; i++) segs += '<div class="seg' + (i < s.level ? ' f' : '') + '"></div>';
+    var gapHtml = s.gap > 0 ? '<span style="font-size:9px;color:var(--amber);font-weight:600">gap ' + s.gap + '</span>' : '';
+    return '<div class="card card-p" style="padding:10px">' +
+      '<div style="font-size:11px;font-weight:700;margin-bottom:3px">' + s.name + '</div>' +
+      '<div class="seg-bar" style="margin-bottom:4px">' + segs + '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center">' +
+        '<span style="font-size:10px;color:var(--teal);font-weight:700">' + s.level + '/' + s.reqd + '</span>' +
+        gapHtml +
+      '</div></div>';
+  }).join('');
+  document.getElementById('emp-profile').innerHTML =
+    '<div class="ep-header">' +
+      '<div class="ep-av">' + initials(emp.name) + '</div>' +
+      '<div>' +
+        '<div style="font-size:16px;font-weight:700;font-family:var(--fh)">' + emp.name + '</div>' +
+        '<div style="font-size:12px;color:var(--muted)">' + emp.id + ' \u00b7 ' + emp.role + ' \u2192 ' + emp.upcoming + '</div>' +
+        '<div style="margin-top:5px"><span class="pill" style="background:' + pillBg + ';color:' + sc + '">Readiness: ' + r + '%</span></div>' +
+      '</div>' +
+    '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">' + skillCards + '</div>';
+}
+
+function getDataset() {
+  // Prefer live backend data, then static DATASET fallback
+  if (MGMT_DATA && MGMT_DATA.length > 0) return MGMT_DATA;
+  if (typeof DATASET !== 'undefined' && DATASET.length > 0) return DATASET;
+  return [];
+}
+function renderMgr() {
+  var DS = getDataset();
+  if (!DS || !DS.length) {
+    ['mgr-stats','mgr-rank','mgr-ins'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = '<p style="color:var(--muted);font-size:12px;padding:8px 0">Loading team data…</p>';
+    });
+    var hmap = document.getElementById('mgr-hmap');
+    if (hmap) hmap.innerHTML = '';
+    renderMgrKPIs();
+    return;
+  }
+  var avgR = Math.round(DS.reduce(function(a, e){ return a + readiness(e); }, 0) / DS.length);
+  var low = DS.filter(function(e){ return readiness(e) < 40; }).length;
+  var top = DS.filter(function(e){ return readiness(e) >= 70; }).length;
+  document.getElementById('mgr-stats').innerHTML = [
+    {label:'Total Employees', val:DS.length, delta:'100 people tracked', up:true, color:'var(--blue)'},
+    {label:'Avg Readiness', val:avgR+'%', delta:'\u2191 3% this month', up:true, color:'var(--teal)'},
+    {label:'High Performers', val:top, delta:'\u226570% readiness', up:true, color:'var(--green)'},
+    {label:'At Risk', val:low, delta:'<40% readiness', up:false, color:'var(--red)'}
+  ].map(function(s) {
+    return '<div class="kpi-card"><div class="kpi-label">' + s.label + '</div><div class="kpi-val" style="color:' + s.color + '">' + s.val + '</div><div class="kpi-delta ' + (s.up ? 'up' : 'dn') + '">' + s.delta + '</div></div>';
+  }).join('');
+
+  var top10 = DS.slice().sort(function(a,b){ return readiness(b)-readiness(a); }).slice(0,8);
+  document.getElementById('mgr-rank').innerHTML = top10.map(function(e, i) {
+    var rv = readiness(e);
+    var sc2 = rv >= 70 ? 'var(--teal)' : rv >= 45 ? 'var(--amber)' : 'var(--red)';
+    return '<div class="rank-row">' +
+      '<span class="rank-n">#' + (i+1) + '</span>' +
+      '<div class="td-av">' + initials(e.name) + '</div>' +
+      '<div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">' + e.name + '</div><div style="font-size:9px;color:var(--muted)">' + e.role + '</div></div>' +
+      '<div style="width:64px;height:4px;background:var(--border);border-radius:99px;overflow:hidden"><div style="width:' + rv + '%;height:100%;background:' + sc2 + ';border-radius:99px"></div></div>' +
+      '<span style="font-size:11px;font-weight:800;color:' + sc2 + ';width:28px;text-align:right">' + rv + '</span>' +
+      '</div>';
+  }).join('');
+
+  var allSkills = {};
+  DS.forEach(function(e) {
+    e.skills.forEach(function(s) {
+      if (!allSkills[s.name]) allSkills[s.name] = {total:0, sum:0, gaps:0};
+      allSkills[s.name].total++;
+      allSkills[s.name].sum += s.level;
+      if (s.gap > 0) allSkills[s.name].gaps++;
+    });
+  });
+  var weakest = Object.entries(allSkills).sort(function(a,b){ return (a[1].sum/a[1].total)-(b[1].sum/b[1].total); })[0];
+  var atRisk = DS.filter(function(e){ return readiness(e) < 40; }).slice(0,3);
+  document.getElementById('mgr-ins').innerHTML =
+    '<div class="insight-card"><div class="ins-ic">\ud83d\udcc9</div><div><div class="ins-title">Weakest Team Skill</div><div class="ins-sub">' + weakest[0] + ' has the lowest avg proficiency (' + (weakest[1].sum/weakest[1].total).toFixed(1) + '/5). ' + weakest[1].gaps + ' employees have a gap.</div></div></div>' +
+    '<div class="insight-card"><div class="ins-ic">\u26a0\ufe0f</div><div><div class="ins-title">Employees At Risk</div><div class="ins-sub">' + (atRisk.length ? atRisk.map(function(e){ return e.name; }).join(', ') : 'None') + ' have readiness below 40%.</div></div></div>' +
+    '<div class="insight-card"><div class="ins-ic">\ud83c\udf1f</div><div><div class="ins-title">Succession Ready</div><div class="ins-sub">' + top + ' employees above 70% readiness are ready for role progression this quarter.</div></div></div>';
+
+  // Heatmap: rank skills by Business Impact x Priority — show only top 5 client-critical skills
+  var skillScores = {};
+  DS.forEach(function(e) {
+    e.skills.forEach(function(s) {
+      if (!skillScores[s.name]) skillScores[s.name] = {impact:0, priority:0, count:0};
+      skillScores[s.name].impact += (s.client_exp || 3);
+      skillScores[s.name].priority += s.priority;
+      skillScores[s.name].count++;
+    });
+  });
+  var topSk = Object.entries(skillScores)
+    .map(function(e){ return {name:e[0], score:(e[1].impact + e[1].priority) / e[1].count}; })
+    .sort(function(a,b){ return b.score - a.score; })
+    .slice(0, 5)
+    .map(function(e){ return e.name; });
+  var sample = DS.slice(0, 15);
+  var hmapNote = '<div style="font-size:10px;color:var(--muted);margin-bottom:8px">' +
+    'ℹ️ Showing top ' + topSk.length + ' skills ranked by Business Impact × Priority — client-critical skills only</div>';
+  var hdr = '<tr><th class="lft" style="min-width:90px">Employee</th>' + topSk.map(function(s){ return '<th>' + s.split(' ')[0] + '</th>'; }).join('') + '<th>Score</th></tr>';
+  var rows = sample.map(function(e) {
+    var rv = readiness(e);
+    var sc3 = rv >= 70 ? 'var(--teal)' : rv >= 45 ? 'var(--amber)' : 'var(--red)';
+    var cells = topSk.map(function(sn) {
+      var sk = e.skills.find(function(x){ return x.name === sn; });
+      var v = sk ? sk.level : 0;
+      return '<td><div class="lvc" style="background:' + lc(v) + '22;border:1.5px solid ' + lc(v) + ';color:' + lc(v) + '">' + (v || '–') + '</div></td>';
+    }).join('');
+    return '<tr><td class="lft"><div style="display:flex;align-items:center;gap:5px"><div class="td-av">' + initials(e.name) + '</div><div><div style="font-size:10px;font-weight:700">' + e.name.split(' ')[0] + '</div><div style="font-size:8px;color:var(--muted)">' + e.id + '</div></div></div></td>' + cells + '<td><span style="font-size:11px;font-weight:800;color:' + sc3 + '">' + rv + '</span></td></tr>';
+  }).join('');
+  document.getElementById('mgr-hmap').innerHTML = hmapNote + hdr + rows;
+  renderMgrKPIs();
+}
+
+function renderMgrKPIs() {
+  var DS = getDataset();
+  if (!DS || !DS.length) return;
+  var avgR = Math.round(DS.reduce(function(a, e){ return a + readiness(e); }, 0) / DS.length);
+  var topArr = DS.filter(function(e){ return readiness(e) >= 70; });
+  var soonArr = DS.filter(function(e){ var r = readiness(e); return r >= 50 && r < 70; });
+  var lowArr = DS.filter(function(e){ return readiness(e) < 40; });
+  var aclh = 3.2, learningROI = 142, revenueRisk = lowArr.length * 18500;
+  var KPI_TIPS = {
+    'ACLH': 'Average Continuous Learning Hours — avg formal learning hours per employee per month',
+    'Role Readiness': 'Percentage of employees meeting skill requirements for their target role',
+    'Revenue at Risk': 'Estimated revenue impact from skill gaps in critical roles (<40% ready)',
+    'Learning ROI': 'Return on L&D investment: productivity + retention gains vs training cost'
+  };
+  document.getElementById('mgr-kpi-band').innerHTML = [
+    {label:'ACLH', val:aclh+'h', delta:'↑ 0.4h vs last quarter', up:true, color:'var(--blue)'},
+    {label:'Role Readiness', val:avgR+'%', delta:'↑ 3% this month', up:true, color:'var(--teal)'},
+    {label:'Revenue at Risk', val:'₹'+revenueRisk.toLocaleString(), delta:lowArr.length+' critical employees', up:false, color:'var(--red)'},
+    {label:'Learning ROI', val:learningROI+'%', delta:'↑ 12% vs benchmark', up:true, color:'var(--green)'}
+  ].map(function(k) {
+    return '<div class="kpi-card">' +
+      '<div class="kpi-wrap"><div class="kpi-label">' + k.label + '</div>' +
+      '<span class="kpi-info">ℹ️</span><div class="kpi-tip">' + (KPI_TIPS[k.label]||'') + '</div></div>' +
+      '<div class="kpi-val" style="color:' + k.color + '">' + k.val + '</div>' +
+      '<div class="kpi-delta ' + (k.up ? 'up' : 'dn') + '">' + k.delta + '</div>' +
+      '</div>';
+  }).join('');
+  document.getElementById('mgr-talent-grid').innerHTML =
+    '<div class="talent-card"><div class="talent-title">\ud83d\udfe2 Ready Now (' + topArr.length + ')</div>' +
+    topArr.slice(0, 5).map(function(e) {
+      return '<div class="talent-row"><div class="talent-dot" style="background:var(--green)"></div><div style="flex:1"><div style="font-size:11px;font-weight:700">' + e.name + '</div><div style="font-size:9px;color:var(--muted)">' + e.role + ' \u2192 ' + e.upcoming + '</div></div><span style="font-size:11px;font-weight:800;color:var(--green)">' + readiness(e) + '%</span></div>';
+    }).join('') + '</div>' +
+    '<div class="talent-card"><div class="talent-title">\ud83d\udfe1 Ready Soon (' + soonArr.length + ')</div>' +
+    soonArr.slice(0, 5).map(function(e) {
+      return '<div class="talent-row"><div class="talent-dot" style="background:var(--amber)"></div><div style="flex:1"><div style="font-size:11px;font-weight:700">' + e.name + '</div><div style="font-size:9px;color:var(--muted)">' + e.role + ' \u2192 ' + e.upcoming + '</div></div><span style="font-size:11px;font-weight:800;color:var(--amber)">' + readiness(e) + '%</span></div>';
+    }).join('') + '</div>';
+}
+
+// ACHIEVEMENTS
+function renderAch() {
+  if (!CUR) return;
+  var r = readiness(CUR);
+  var skCount = (CUR.skills || []).length;
+  var BADGES = [
+    {ic:'\ud83d\ude80', name:'Fast Starter', desc:'Logged in and started first session', unlocked:true},
+    {ic:'\ud83d\udcca', name:'Skill Mapper', desc:'Have 3+ skills in your profile', unlocked:skCount>=3},
+    {ic:'\ud83c\udfaf', name:'Goal Setter', desc:'Set a target role', unlocked:!!CUR.upcoming},
+    {ic:'\ud83d\udca1', name:'Curious Mind', desc:'Asked first question to AI coach', unlocked:true},
+    {ic:'\ud83c\udfc5', name:'Rising Star', desc:'Achieve 50% role readiness', unlocked:r>=50},
+    {ic:'\u2b50', name:'Overachiever', desc:'Achieve 75% role readiness', unlocked:r>=75},
+    {ic:'\ud83d\udd25', name:'On Fire', desc:'Complete 3+ modules', unlocked:Object.values(modDone).filter(function(v){return v===true;}).length>=3},
+    {ic:'\ud83d\udcda', name:'Bookworm', desc:'Track 5+ skills', unlocked:skCount>=5},
+    {ic:'\ud83c\udfc6', name:'Champion', desc:'Achieve 90% role readiness', unlocked:r>=90}
+  ];
+  document.getElementById('ach-grid').innerHTML = BADGES.map(function(b) {
+    var badgeClass = b.unlocked ? 'badge-g' : 'badge-muted';
+    var badgeText = b.unlocked ? 'Unlocked' : 'Locked';
+    return '<div class="ach-card ' + (b.unlocked ? 'unlocked' : 'locked') + '">' +
+      '<div class="ach-ic">' + b.ic + '</div>' +
+      '<div class="ach-name">' + b.name + '</div>' +
+      '<div class="ach-desc">' + b.desc + '</div>' +
+      '<div style="margin-top:8px;display:flex;gap:6px;justify-content:center;align-items:center">' +
+        '<span class="badge ' + badgeClass + '">' + badgeText + '</span>' +
+        (b.unlocked ? '<button class="li-btn" onclick="shareLinkedIn(this.dataset.skill,this.dataset.msg)" data-skill="' + b.name.replace(/"/g,'') + '" data-msg="I earned the ' + b.name.replace(/"/g,'') + ' badge on Ascendra! #CapgeminiLearning #Ascendra">&#128279; Share</button>' : '') +
+      '</div>' +
+      '</div>';
+  }).join('');
+}
+
+// ── OPEN TEAMS/OUTLOOK CALENDAR ──
+function openCalendar(subject, body, startISO, endISO) {
+  subject = subject || 'Ascendra Learning Session';
+  body = body || 'Capgemini L&D learning session scheduled via Ascendra.';
+  var base = 'https://outlook.office.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent';
+  var params = '&subject=' + encodeURIComponent(subject) +
+               '&body='    + encodeURIComponent(body);
+  if (startISO) params += '&startdt=' + encodeURIComponent(startISO);
+  if (endISO)   params += '&enddt='   + encodeURIComponent(endISO);
+  window.open(base + params, '_blank');
+}
+
+// ── LINKEDIN SHARE ──
+function shareLinkedIn(skill, achievementText) {
+  skill = skill || (CUR ? CUR.upcoming : 'L&D');
+  achievementText = achievementText ||
+    ('I just completed my ' + skill + ' learning path on Ascendra, Capgemini’s L&D Intelligence Platform! #CapgeminiLearning #Ascendra #' + skill.replace(/\s+/g, ''));
+  var shareUrl = 'https://www.linkedin.com/company/capgemini';
+  var url = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(shareUrl) +
+            '&summary=' + encodeURIComponent(achievementText);
+  window.open(url, '_blank');
+}
+
+// ── PUBLIC API ALIASES ──
+function renderMessage(role, content) { addMsg(role, content); }
+function sendMessage(text) { sendChat(text); }
+
+document.getElementById('ln-name').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+document.getElementById('ln-id').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+
+// Pre-warm Google Sheets data on page load (runs even before login)
+(function() {
+  loadFromGoogleSheets();
+})();
+
+// Pre-fill credentials for returning user
+(function() {
+  var savedId = getSavedEmployeeId();
+  var savedName = '';
+  try { savedName = localStorage.getItem('ascendra_empName') || ''; } catch(e) {}
+  if (savedId) document.getElementById('ln-id').value = savedId;
+  if (savedName) document.getElementById('ln-name').value = savedName;
+  if (savedId && savedName) {
+    // Both saved — show focus on button
+    var btn = document.querySelector('.ln-btn');
+    if (btn) btn.focus();
+  } else if (savedId) {
+    document.getElementById('ln-name').focus();
+  }
+  setupMarked();
+})();
+</script>
+</body>
+</html>
